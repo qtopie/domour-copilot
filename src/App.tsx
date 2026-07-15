@@ -125,7 +125,6 @@ const useStyles = makeStyles({
   screenshotContainer: {
     width: '100%',
     maxWidth: '900px',
-    aspectRatio: '16/9',
     backgroundColor: tokens.colorNeutralBackground3,
     ...shorthands.borderRadius(tokens.borderRadiusXLarge),
     ...shorthands.margin('30px', '0'),
@@ -141,8 +140,8 @@ const useStyles = makeStyles({
   },
   screenshot: {
     width: '100%',
-    height: '100%',
-    objectFit: 'cover',
+    height: 'auto',
+    display: 'block',
   },
   installSection: {
     width: '100%',
@@ -228,6 +227,24 @@ const useStyles = makeStyles({
     '@media (min-width: 768px)': {
       padding: '12px 16px',
     },
+  },
+  macosNote: {
+    marginTop: '16px',
+    padding: '12px',
+    backgroundColor: tokens.colorNeutralBackground2,
+    ...shorthands.borderRadius(tokens.borderRadiusMedium),
+    border: `1px solid ${tokens.colorNeutralStroke2}`,
+  },
+  macosCode: {
+    backgroundColor: tokens.colorNeutralBackgroundAlpha,
+    padding: '10px',
+    ...shorthands.borderRadius(tokens.borderRadiusMedium),
+    fontFamily: tokens.fontFamilyMonospace,
+    fontSize: '12px',
+    marginTop: '8px',
+    overflowX: 'auto' as const,
+    whiteSpace: 'nowrap' as const,
+    border: `1px solid ${tokens.colorNeutralStroke2}`,
   },
   drawerBody: {
     display: 'flex',
@@ -395,6 +412,11 @@ const App: React.FC = () => {
                       <span>macOS (.dmg)</span>
                     </div>
                     <Button size="small" icon={<Download size={16} />} appearance="primary">{t('download')}</Button>
+                  </div>
+                  <div className={styles.macosNote}>
+                    <Body1><strong>{t('macos_permission_title')}</strong></Body1>
+                    <Body1>{t('macos_permission_desc')}</Body1>
+                    <div className={styles.macosCode}>{t('macos_permission_cmd')}</div>
                   </div>
                   <div className={styles.manualItem}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
