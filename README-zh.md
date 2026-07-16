@@ -19,17 +19,17 @@ Domour Copilot 是一款为您量身定制的 AI 编程助手，旨在提升开�
 
 **Windows (PowerShell):**
 ```powershell
-powershell -ExecutionPolicy ByPass -c "irm https://domour.com/install.ps1 | iex"
+powershell -ExecutionPolicy ByPass -c "irm https://qtopie.space/install.ps1 | iex"
 ```
 
 **macOS / Linux (curl):**
 ```bash
-curl -fsSL https://domour.com/install.sh | sh
+curl -fsSL https://qtopie.space/install.sh | sh
 ```
 
 #### 手动下载
 
-您可以前往我们的 [官方网站](https://domour.com) 下载对应平台的安装包 (`.exe`, `.dmg`, `.deb`/`.rpm`)。
+您可以前往我们的 [官方网站](https://qtopie.space) 下载对应平台的安装包 (`.exe`, `.dmg`, `.deb`/`.rpm`)。
 
 ### 开发与预览
 
