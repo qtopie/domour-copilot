@@ -7,7 +7,7 @@ set -euo pipefail
 # ═══════════════════════════════════════════════
 
 # ── Config ────────────────────────────────────
-SSH_HOST="aws"                     # SSH host alias from ~/.ssh/config
+SSH_HOST="${1:-cloudcone}"          # SSH host alias from ~/.ssh/config (defaults to cloudcone)
 REMOTE_PATH="/var/www/html/qtopie.space/"
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 COSMOS_DIR="${REPO_DIR}/../cosmos-assistant"
@@ -65,10 +65,10 @@ set -euo pipefail
 
 # ═══════════════════════════════════════════════
 #  Domour Copilot - Installer
-#  Usage: curl -fsSL https://qtopie.space/install.sh | sh
+#  Usage: curl -fsSL https://domour.space/install.sh | sh
 # ═══════════════════════════════════════════════
 
-BASE_URL="https://qtopie.space"
+BASE_URL="https://domour.space"
 APP_NAME="Domour Copilot"
 
 RED='\033[0;31m'; GREEN='\033[0;32m'; YELLOW='\033[1;33m'
@@ -154,19 +154,22 @@ ok "install.sh generated"
 info "Deploying to ${SSH_HOST}:${REMOTE_PATH}..."
 
 ssh "$SSH_HOST" "mkdir -p \"${REMOTE_PATH}\""
-rsync -avz --delete --exclude='.DS_Store' \
+rsync -avz --delete \
+  --exclude='.DS_Store' \
+  --exclude='exampilot' \
+  --exclude='releases' \
   "${REPO_DIR}/dist/" \
   "${SSH_HOST}:${REMOTE_PATH}"
-ok "Deploy complete: https://qtopie.space"
+ok "Deploy complete: https://domour.space"
 
 # ── 5. Verify ─────────────────────────────────
 info "Verifying deployment..."
-status_code=$(curl -s -o /dev/null -w "%{http_code}" "https://qtopie.space" 2>/dev/null || echo "000")
+status_code=$(curl -s -o /dev/null -w "%{http_code}" "https://domour.space" 2>/dev/null || echo "000")
 if [ "$status_code" = "200" ] || [ "$status_code" = "000" ]; then
   if [ "$status_code" = "200" ]; then
-    ok "Site is live! https://qtopie.space"
+    ok "Site is live! https://domour.space"
   else
-    warn "Could not verify (curl may not support https). Check: https://qtopie.space"
+    warn "Could not verify (curl may not support https). Check: https://domour.space"
   fi
 else
   warn "Site returned HTTP ${status_code}"
@@ -175,6 +178,6 @@ fi
 echo ""
 echo -e "${GREEN}══════════════════════════════════════════════${NC}"
 echo -e "${GREEN}  Deploy complete!${NC}"
-echo -e "${GREEN}  Web:  https://qtopie.space${NC}"
+echo -e "${GREEN}  Web:  https://domour.space${NC}"
 echo -e "${GREEN}  SSH:  ${SSH_HOST}:${REMOTE_PATH}${NC}"
 echo -e "${GREEN}══════════════════════════════════════════════${NC}"

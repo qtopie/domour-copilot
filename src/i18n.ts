@@ -6,8 +6,8 @@ const resources = {
   zh: {
     translation: {
       title: 'Domour Copilot',
-      subtitle: '您的 AI 个人助理',
-      description: '懂工作，更懂生活。专为追求高效的您打造，自如切换多面角色，轻松过好每一天。',
+      subtitle: '赋能工作与生活的 AI 助手',
+      description: '多角色一键切换，灵感与效率随行。告别繁琐，把时间留给真正重要的人与事。',
       install: '安装指引',
       terminal: '命令行安装 (推荐)',
       manual: '手动下载',
@@ -16,7 +16,7 @@ const resources = {
       copy: '复制',
       copied: '已复制',
       download: '下载',
-      footer: '© 2026 qtopie | Domour Copilot. 保留所有权利。',
+      footer: '© 2026 Domour | Domour Copilot. 保留所有权利。',
       terminal_instruction: '复制以下命令并在终端中执行：',
       manual_instruction: '选择您的平台下载安装包：',
       macos_permission_title: 'macOS 权限设置',
@@ -27,8 +27,8 @@ const resources = {
   en: {
     translation: {
       title: 'Domour Copilot',
-      subtitle: 'Your AI-Powered Development Assistant',
-      description: 'Tailored for developers, integrated with latest AI models for high-efficiency coding.',
+      subtitle: 'Empowering Work & Life with AI',
+      description: 'Seamlessly switch across multiple roles with inspiration and efficiency. Leave trivialities behind and make time for what truly matters.',
       install: 'Installation',
       terminal: 'Terminal (Recommended)',
       manual: 'Manual Download',
@@ -37,7 +37,7 @@ const resources = {
       copy: 'Copy',
       copied: 'Copied',
       download: 'Download',
-      footer: '© 2026 qtopie | Domour Copilot. All rights reserved.',
+      footer: '© 2026 Domour | Domour Copilot. All rights reserved.',
       terminal_instruction: 'Copy and run the following command in your terminal:',
       manual_instruction: 'Choose your platform to download:',
       macos_permission_title: 'macOS Permission Setup',

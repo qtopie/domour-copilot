@@ -282,8 +282,8 @@ const App: React.FC = () => {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const winCommand = 'powershell -ExecutionPolicy ByPass -c "irm https://qtopie.space/install.ps1 | iex"';
-  const unixCommand = 'curl -fsSL https://qtopie.space/install.sh | sh';
+  const winCommand = 'powershell -ExecutionPolicy ByPass -c "irm https://domour.space/install.ps1 | iex"';
+  const unixCommand = 'curl -fsSL https://domour.space/install.sh | sh';
 
   return (
     <div className={styles.container}>
