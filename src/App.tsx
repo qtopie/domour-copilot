@@ -402,9 +402,9 @@ const App: React.FC = () => {
                   <div className={styles.manualItem}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                       <Monitor size={18} />
-                      <span>Windows (.exe)</span>
+                      <span>Windows (.exe / .zip)</span>
                     </div>
-                    <Button size="small" icon={<Download size={16} />} appearance="primary">{t('download')}</Button>
+                    <Button size="small" icon={<Download size={16} />} appearance="primary" onClick={() => window.open('https://domour.space/releases/domour-copilot/cosmos-assistant/cosmos-assistant_0.6.1_windows-amd64.zip', '_blank')}>{t('download')}</Button>
                   </div>
                   <div className={styles.manualItem}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -421,9 +421,9 @@ const App: React.FC = () => {
                   <div className={styles.manualItem}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                       <Layout size={18} />
-                      <span>Linux (.deb / .rpm)</span>
+                      <span>Linux (.deb)</span>
                     </div>
-                    <Button size="small" icon={<Download size={16} />} appearance="primary">{t('download')}</Button>
+                    <Button size="small" icon={<Download size={16} />} appearance="primary" onClick={() => window.open('https://domour.space/downloads/domour-copilot_0.6.1_linux_amd64.deb', '_blank')}>{t('download')}</Button>
                   </div>
                 </div>
               </div>
