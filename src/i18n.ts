@@ -22,6 +22,8 @@ const resources = {
       macos_permission_title: 'macOS 权限设置',
       macos_permission_desc: '如果安装后提示"无法验证开发者"，请在终端中执行以下命令：',
       macos_permission_cmd: 'sudo xattr -rd com.apple.quarantine /Applications/Domour\\ Copilot.app',
+      privacy_policy: '隐私政策',
+      terms_of_service: '服务条款',
     }
   },
   en: {
@@ -43,6 +45,8 @@ const resources = {
       macos_permission_title: 'macOS Permission Setup',
       macos_permission_desc: 'If Gatekeeper shows "unverified developer", run this command in Terminal:',
       macos_permission_cmd: 'sudo xattr -rd com.apple.quarantine /Applications/Domour\\ Copilot.app',
+      privacy_policy: 'Privacy Policy',
+      terms_of_service: 'Terms of Service',
     }
   }
 };

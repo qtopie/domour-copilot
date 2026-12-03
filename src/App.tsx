@@ -194,6 +194,20 @@ const useStyles = makeStyles({
       padding: '40px',
     },
   },
+  footerLinks: {
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: '16px',
+    marginTop: '8px',
+  },
+  footerLink: {
+    color: tokens.colorBrandForeground1,
+    textDecoration: 'none',
+    ':hover': {
+      textDecoration: 'underline',
+    },
+  },
   tabContent: {
     marginTop: '16px',
     '@media (min-width: 768px)': {
@@ -434,6 +448,11 @@ const App: React.FC = () => {
 
       <footer className={styles.footer}>
         <p>{t('footer')}</p>
+        <div className={styles.footerLinks}>
+          <a href="/privacy.html" className={styles.footerLink}>{t('privacy_policy')}</a>
+          <span>&middot;</span>
+          <a href="/terms.html" className={styles.footerLink}>{t('terms_of_service')}</a>
+        </div>
       </footer>
     </div>
   );
