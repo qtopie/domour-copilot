@@ -1,37 +1,58 @@
-import React, { useState } from 'react';
-import { 
-  makeStyles, 
-  shorthands, 
-  tokens, 
-  Button, 
-  Title1, 
-  Title3, 
+import React, { useEffect, useState } from 'react';
+import {
+  makeStyles,
+  shorthands,
+  tokens,
+  Badge,
   Body1,
+  Button,
+  Caption1,
+  Card,
+  Divider,
   Tab,
   TabList,
-  Card,
+  Title1,
+  Title3,
+  Tooltip,
   type SelectTabData,
   type SelectTabEvent,
-  Tooltip,
   Drawer,
   DrawerHeader,
   DrawerHeaderTitle,
   DrawerBody,
 } from '@fluentui/react-components';
-import { 
-  Globe, 
-  Copy, 
-  Check, 
-  Download, 
-  Terminal, 
-  Layout, 
-  Apple, 
+import {
+  Apple,
   Box,
-  Monitor,
+  Check,
+  Copy,
+  Download,
+  ExternalLink,
+  Globe,
+  Laptop,
   Menu,
-  X
+  Monitor,
+  Share2,
+  Terminal,
+  X,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { PresetLanding } from './pages/PresetLanding';
+import { PluginPickerGrid } from './components/PluginPickerGrid';
+import {
+  PLATFORMS,
+  buildCustomBundleDownloadUrl,
+  buildSharePageUrl,
+  detectPlatform,
+  parsePresetSlug,
+  recordDarwinBootstrapIntent,
+  resolveDefaultEntry,
+  triggerBrowserDownload,
+  type CatalogPluginItem,
+  type CatalogResponse,
+  type OsFamily,
+  type PlatformInfo,
+} from './utils/platform';
 
 const useStyles = makeStyles({
   container: {
@@ -145,7 +166,7 @@ const useStyles = makeStyles({
   },
   installSection: {
     width: '100%',
-    maxWidth: '700px',
+    maxWidth: '860px',
     marginTop: '20px',
     '@media (min-width: 768px)': {
       marginTop: '40px',
@@ -265,17 +286,164 @@ const useStyles = makeStyles({
     flexDirection: 'column',
     gap: '20px',
     padding: '20px',
-  }
+  },
+  customSection: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '18px',
+    marginTop: '16px',
+  },
+  stepHeader: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: '8px',
+  },
+  platformGrid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))',
+    gap: '10px',
+  },
+  platformPill: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: '8px',
+    padding: '10px 12px',
+    backgroundColor: tokens.colorNeutralBackground1,
+    color: tokens.colorNeutralForeground1,
+    ...shorthands.borderRadius(tokens.borderRadiusMedium),
+    border: `1px solid ${tokens.colorNeutralStroke1}`,
+    cursor: 'pointer',
+    fontFamily: tokens.fontFamilyBase,
+    fontSize: '13px',
+    textAlign: 'left',
+  },
+  platformPillActive: {
+    border: `1.5px solid ${tokens.colorBrandStroke1}`,
+    backgroundColor: tokens.colorBrandBackground2,
+    fontWeight: tokens.fontWeightSemibold,
+  },
+  platformPillLeft: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '8px',
+    minWidth: 0,
+  },
+  primaryButton: {
+    width: '100%',
+    minHeight: '46px',
+  },
+  shareBar: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: '8px',
+  },
+  shareActions: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: '8px',
+  },
+  shareOpenLink: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '6px',
+    padding: '5px 12px',
+    ...shorthands.borderRadius(tokens.borderRadiusMedium),
+    border: `1px solid ${tokens.colorNeutralStroke1}`,
+    color: tokens.colorBrandForeground1,
+    fontSize: '13px',
+    fontWeight: tokens.fontWeightSemibold,
+    textDecoration: 'none',
+    ':hover': {
+      backgroundColor: tokens.colorNeutralBackground1Hover,
+    },
+  },
+  stepList: {
+    margin: 0,
+    paddingLeft: '20px',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '6px',
+    color: tokens.colorNeutralForeground2,
+    fontSize: '13px',
+  },
 });
 
-const App: React.FC = () => {
+function renderOsIcon(os: OsFamily) {
+  if (os === 'darwin') {
+    return <Apple size={16} />;
+  }
+  if (os === 'linux') {
+    return <Terminal size={16} />;
+  }
+  return <Monitor size={16} />;
+}
+
+const HomeLanding: React.FC = () => {
   const styles = useStyles();
   const { t, i18n } = useTranslation();
-  const [installTab, setInstallTab] = useState<'terminal' | 'manual'>('terminal');
+  const [installTab, setInstallTab] = useState<'custom' | 'terminal'>('custom');
   const [osTab, setOsTab] = useState<'windows' | 'macos_linux'>('windows');
   const [copied, setCopied] = useState(false);
+  const [copiedMacosCmd, setCopiedMacosCmd] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  
+
+  const [selectedPlatform, setSelectedPlatform] = useState<PlatformInfo>(PLATFORMS[2]);
+  const [catalogPlugins, setCatalogPlugins] = useState<CatalogPluginItem[]>([]);
+  const [appVersion, setAppVersion] = useState<string>('');
+  const [catalogLoading, setCatalogLoading] = useState(true);
+  const [catalogError, setCatalogError] = useState(false);
+  const [selectedPluginIds, setSelectedPluginIds] = useState<string[]>([]);
+  const [downloading, setDownloading] = useState(false);
+  const [downloaded, setDownloaded] = useState(false);
+  const [copiedShareLink, setCopiedShareLink] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    detectPlatform().then((platform) => {
+      if (!cancelled) {
+        setSelectedPlatform(platform);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/v1/bootstrap/presets')
+      .then(async (res) => {
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        return (await res.json()) as CatalogResponse;
+      })
+      .then((data) => {
+        if (!cancelled) {
+          setCatalogPlugins(Array.isArray(data.plugins) ? data.plugins : []);
+          if (data.version) {
+            setAppVersion(data.version);
+          }
+          setCatalogLoading(false);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setCatalogError(true);
+          setCatalogLoading(false);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const toggleLanguage = () => {
     const nextLng = i18n.language === 'zh' ? 'en' : 'zh';
     i18n.changeLanguage(nextLng);
@@ -283,18 +451,84 @@ const App: React.FC = () => {
   };
 
   const handleInstallTabChange = (_e: SelectTabEvent, data: SelectTabData) => {
-    setInstallTab(data.value as 'terminal' | 'manual');
+    setInstallTab(data.value as 'custom' | 'terminal');
   };
 
   const handleOsTabChange = (_e: SelectTabEvent, data: SelectTabData) => {
     setOsTab(data.value as 'windows' | 'macos_linux');
   };
 
-  const copyCommand = (command: string) => {
+  const handleTogglePlugin = (pluginId: string) => {
+    setSelectedPluginIds((prev) => {
+      const exists = prev.includes(pluginId);
+      return exists ? prev.filter((id) => id !== pluginId) : [...prev, pluginId];
+    });
+  };
+
+  const handleSelectAllUi = () => {
+    const uiIds = catalogPlugins
+      .filter((p) => p.type === 'ui' || p.type === 'hybrid')
+      .map((p) => p.id);
+    setSelectedPluginIds(uiIds);
+  };
+
+  const handleClearSelection = () => {
+    setSelectedPluginIds([]);
+  };
+
+  const sharePageUrl = buildSharePageUrl(selectedPluginIds, catalogPlugins);
+
+  const handleCopyShareLink = () => {
+    const fullUrl = `${window.location.origin}${sharePageUrl}`;
+    navigator.clipboard.writeText(fullUrl);
+    setCopiedShareLink(true);
+    window.setTimeout(() => setCopiedShareLink(false), 2000);
+  };
+
+  const handleCustomDownload = async () => {
+    if (downloading) {
+      return;
+    }
+    setDownloading(true);
+    const entry = resolveDefaultEntry(selectedPluginIds, catalogPlugins);
+    if (selectedPlatform.os === 'darwin' && selectedPluginIds.length > 0) {
+      await recordDarwinBootstrapIntent({
+        slug: 'custom',
+        arch: selectedPlatform.arch,
+        source: 'home',
+        plugins: selectedPluginIds,
+        defaultEntry: entry,
+      });
+    }
+    const url = buildCustomBundleDownloadUrl({
+      platformId: selectedPlatform.id,
+      slug: 'custom',
+      plugins: selectedPluginIds,
+      entry,
+      source: 'home',
+    });
+    triggerBrowserDownload(url);
+    setDownloading(false);
+    setDownloaded(true);
+  };
+
+  const copyCommand = (command: string, isMacos = false) => {
     navigator.clipboard.writeText(command);
+    if (isMacos) {
+      setCopiedMacosCmd(true);
+      setTimeout(() => setCopiedMacosCmd(false), 2000);
+      return;
+    }
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
+
+  const guideTitle =
+    selectedPluginIds.length === 0
+      ? t('dl_base_bundle_title')
+      : selectedPluginIds.length === 1
+        ? catalogPlugins.find((p) => p.id === selectedPluginIds[0])?.name || t('dl_custom_bundle_title', { count: 1 })
+        : t('dl_custom_bundle_title', { count: selectedPluginIds.length });
 
   const winCommand = 'powershell -ExecutionPolicy ByPass -c "irm https://domour.space/install.ps1 | iex"';
   const unixCommand = 'curl -fsSL https://domour.space/install.sh | sh';
@@ -364,7 +598,7 @@ const App: React.FC = () => {
 
           <div className={styles.screenshotContainer}>
             <img 
-              src="screenshot.png" 
+              src="/screenshot.png" 
               alt="Domour Copilot Screenshot" 
               className={styles.screenshot}
               onError={(e) => {
@@ -376,19 +610,159 @@ const App: React.FC = () => {
         </section>
 
         <section className={styles.installSection}>
-          <Title3>{t('install')}</Title3>
-          
-          <TabList selectedValue={installTab} onTabSelect={handleInstallTabChange}>
+          <div className={styles.stepHeader} style={{ marginBottom: '12px' }}>
+            <Title3 style={{ margin: 0 }}>{t('install')}</Title3>
+            {appVersion && (
+              <Badge appearance="outline" color="informative">
+                v{appVersion}
+              </Badge>
+            )}
+          </div>
+
+          <TabList selectedValue={installTab} onTabSelect={handleInstallTabChange} style={{ flexWrap: 'wrap' }}>
+            <Tab value="custom" icon={<Download size={16} />}>{t('dl_tab_custom')}</Tab>
             <Tab value="terminal" icon={<Terminal size={16} />}>{t('terminal')}</Tab>
-            <Tab value="manual" icon={<Download size={16} />}>{t('manual')}</Tab>
           </TabList>
 
           <Card className={styles.card}>
-            {installTab === 'terminal' ? (
+            {installTab === 'custom' ? (
+              <div className={styles.customSection}>
+                <div>
+                  <div className={styles.stepHeader} style={{ marginBottom: '10px' }}>
+                    <Body1><strong>{t('dl_step_platform')}</strong></Body1>
+                    <Caption1 style={{ color: tokens.colorNeutralForeground3 }}>
+                      {t('preset_detected_os', { platform: t(selectedPlatform.labelKey) })}
+                    </Caption1>
+                  </div>
+                  <div className={styles.platformGrid}>
+                    {PLATFORMS.map((platform) => {
+                      const active = platform.id === selectedPlatform.id;
+                      return (
+                        <button
+                          key={platform.id}
+                          type="button"
+                          className={`${styles.platformPill} ${active ? styles.platformPillActive : ''}`}
+                          onClick={() => setSelectedPlatform(platform)}
+                          aria-pressed={active}
+                        >
+                          <span className={styles.platformPillLeft}>
+                            {renderOsIcon(platform.os)}
+                            <span>{t(platform.labelKey)}</span>
+                          </span>
+                          <Caption1 style={{ color: tokens.colorNeutralForeground3 }}>
+                            {platform.ext}
+                          </Caption1>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <Divider />
+
+                <div>
+                  <Body1 style={{ display: 'block', marginBottom: '10px' }}>
+                    <strong>{t('dl_step_plugins')}</strong>
+                  </Body1>
+                  <PluginPickerGrid
+                    plugins={catalogPlugins}
+                    loading={catalogLoading}
+                    loadError={catalogError}
+                    selectedIds={selectedPluginIds}
+                    onTogglePlugin={handleTogglePlugin}
+                    onSelectAllUi={handleSelectAllUi}
+                    onClearAll={handleClearSelection}
+                  />
+                </div>
+
+                <Button
+                  appearance="primary"
+                  size="large"
+                  icon={<Download size={20} />}
+                  disabled={downloading}
+                  className={styles.primaryButton}
+                  onClick={handleCustomDownload}
+                >
+                  {downloading
+                    ? t('preset_preparing_download')
+                    : selectedPluginIds.length === 0
+                      ? t('dl_cta_base', { platform: t(selectedPlatform.labelKey) })
+                      : t('dl_cta_custom', {
+                          count: selectedPluginIds.length,
+                          platform: t(selectedPlatform.labelKey),
+                        })}
+                </Button>
+
+                {selectedPluginIds.length > 0 && (
+                  <div className={styles.shareBar}>
+                    <div className={styles.shareActions}>
+                      <Button
+                        size="small"
+                        appearance="secondary"
+                        icon={copiedShareLink ? <Check size={14} /> : <Share2 size={14} />}
+                        onClick={handleCopyShareLink}
+                      >
+                        {copiedShareLink ? t('dl_copied_share_link') : t('dl_copy_share_link')}
+                      </Button>
+                      <a href={sharePageUrl} className={styles.shareOpenLink}>
+                        <span>{t('dl_open_share_page')}</span>
+                        <ExternalLink size={14} />
+                      </a>
+                    </div>
+                  </div>
+                )}
+
+                <Divider />
+
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
+                    <Laptop size={16} />
+                    <Body1>
+                      <strong>
+                        {downloaded ? t('preset_after_download_title') : t('preset_how_it_works_title')}
+                      </strong>
+                    </Body1>
+                  </div>
+
+                  {selectedPlatform.os === 'darwin' ? (
+                    <>
+                      <ol className={styles.stepList}>
+                        <li>{t('preset_step_macos_1')}</li>
+                        <li>{t('preset_step_macos_2', { title: guideTitle })}</li>
+                        <li>{t('preset_step_macos_3')}</li>
+                      </ol>
+                      <div className={styles.codeBlock}>
+                        <code className={styles.codeText}>{t('macos_permission_cmd')}</code>
+                        <Tooltip content={copiedMacosCmd ? t('copied') : t('copy')} relationship="label">
+                          <Button
+                            size="small"
+                            appearance="subtle"
+                            icon={copiedMacosCmd ? <Check size={16} /> : <Copy size={16} />}
+                            onClick={() => copyCommand(t('macos_permission_cmd'), true)}
+                          />
+                        </Tooltip>
+                      </div>
+                    </>
+                  ) : selectedPlatform.os === 'linux' ? (
+                    <ol className={styles.stepList}>
+                      <li>{t('preset_step_linux_1')}</li>
+                      <li>{t('preset_step_linux_2')}</li>
+                      <li>{t('preset_step_archive_3', { title: guideTitle })}</li>
+                    </ol>
+                  ) : (
+                    <ol className={styles.stepList}>
+                      <li>{t('preset_step_windows_1')}</li>
+                      <li>{t('preset_step_windows_2')}</li>
+                      <li>{t('preset_step_archive_3', { title: guideTitle })}</li>
+                    </ol>
+                  )}
+                </div>
+              </div>
+            ) : (
               <div className={styles.tabContent}>
-                <TabList 
-                  size="small" 
-                  selectedValue={osTab} 
+                <TabList
+                  size="small"
+                  selectedValue={osTab}
                   onTabSelect={handleOsTabChange}
                   className={styles.osTabs}
                 >
@@ -397,48 +771,16 @@ const App: React.FC = () => {
                 </TabList>
 
                 <Body1>{t('terminal_instruction')}</Body1>
-                
+
                 <div className={styles.codeBlock}>
                   <code className={styles.codeText}>{osTab === 'windows' ? winCommand : unixCommand}</code>
                   <Tooltip content={copied ? t('copied') : t('copy')} relationship="label">
-                    <Button 
-                      icon={copied ? <Check size={16} /> : <Copy size={16} />} 
+                    <Button
+                      icon={copied ? <Check size={16} /> : <Copy size={16} />}
                       appearance="subtle"
                       onClick={() => copyCommand(osTab === 'windows' ? winCommand : unixCommand)}
                     />
                   </Tooltip>
-                </div>
-              </div>
-            ) : (
-              <div className={styles.tabContent}>
-                <Body1>{t('manual_instruction')}</Body1>
-                <div className={styles.manualList}>
-                  <div className={styles.manualItem}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                      <Monitor size={18} />
-                      <span>Windows (.exe / .zip)</span>
-                    </div>
-                    <Button size="small" icon={<Download size={16} />} appearance="primary" onClick={() => window.open('https://domour.space/releases/domour-copilot/cosmos-assistant/cosmos-assistant_0.6.1_windows-amd64.zip', '_blank')}>{t('download')}</Button>
-                  </div>
-                  <div className={styles.manualItem}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                      <Apple size={18} />
-                      <span>macOS (.dmg)</span>
-                    </div>
-                    <Button size="small" icon={<Download size={16} />} appearance="primary">{t('download')}</Button>
-                  </div>
-                  <div className={styles.macosNote}>
-                    <Body1><strong>{t('macos_permission_title')}</strong></Body1>
-                    <Body1>{t('macos_permission_desc')}</Body1>
-                    <div className={styles.macosCode}>{t('macos_permission_cmd')}</div>
-                  </div>
-                  <div className={styles.manualItem}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                      <Layout size={18} />
-                      <span>Linux (.deb)</span>
-                    </div>
-                    <Button size="small" icon={<Download size={16} />} appearance="primary" onClick={() => window.open('https://domour.space/downloads/domour-copilot_0.6.1_linux_amd64.deb', '_blank')}>{t('download')}</Button>
-                  </div>
                 </div>
               </div>
             )}
@@ -456,6 +798,14 @@ const App: React.FC = () => {
       </footer>
     </div>
   );
+};
+
+const App: React.FC = () => {
+  const presetSlug = parsePresetSlug(window.location.pathname);
+  if (presetSlug) {
+    return <PresetLanding slug={presetSlug} />;
+  }
+  return <HomeLanding />;
 };
 
 export default App;

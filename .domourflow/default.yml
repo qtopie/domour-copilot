@@ -1,0 +1,79 @@
+version: 1
+
+vars:
+  WORK_DIR: "/home/qtopierw/.cache/domour-builds/domour-copilot"
+  REPO_URL: "http://git.home.arpa/qtopie/domour-copilot.git"
+  PROD_HOST: "cloudcone"
+  PROD_DIR: "/var/www/html/domour.space/"
+  SOCKS_PROXY: "192.168.50.6:1080"
+
+tasks:
+  default:
+    desc: "构建 Domour Copilot 官网并发布至 cloudcone (domour.space)"
+    deps:
+      - sync
+      - check
+      - build
+      - deploy
+
+  sync:
+    desc: "在 build-runner 上同步 domour-copilot 代码"
+    host: build-runner
+    cmds:
+      - |
+        set -euo pipefail
+        mkdir -p "$(dirname "{{.WORK_DIR}}")"
+        if [ ! -d "{{.WORK_DIR}}/.git" ]; then
+          rm -rf "{{.WORK_DIR}}"
+          git clone "{{.REPO_URL}}" "{{.WORK_DIR}}"
+        else
+          git -C "{{.WORK_DIR}}" fetch origin --prune
+          git -C "{{.WORK_DIR}}" checkout -f main
+          git -C "{{.WORK_DIR}}" reset --hard origin/main
+        fi
+
+  check:
+    desc: "TypeScript 类型检查与 ESLint 校验"
+    deps:
+      - sync
+    host: build-runner
+    cmds:
+      - |
+        set -euo pipefail
+        cd "{{.WORK_DIR}}"
+        if [ ! -d node_modules ]; then
+          npm install --quiet
+        fi
+        npx tsc -b
+        npm run lint
+
+  build:
+    desc: "使用 Vite 构建生产静态资源 (dist/)"
+    deps:
+      - check
+    host: build-runner
+    cmds:
+      - |
+        set -euo pipefail
+        cd "{{.WORK_DIR}}"
+        npm run build
+
+  deploy:
+    desc: "通过 Duo S 代理将 dist/ 同步至 cloudcone:/var/www/html/domour.space/"
+    deps:
+      - build
+    host: build-runner
+    cmds:
+      - |
+        set -euo pipefail
+        cd "{{.WORK_DIR}}"
+        rsync -avz --delete \
+          -e 'ssh -o ConnectTimeout=15 -o StrictHostKeyChecking=no -o ProxyCommand="nc -X 5 -x {{.SOCKS_PROXY}} %h %p"' \
+          --exclude='.DS_Store' \
+          --exclude='exampilot' \
+          --exclude='releases' \
+          --exclude='plugins' \
+          --exclude='downloads' \
+          --exclude='install.sh' \
+          dist/ "{{.PROD_HOST}}:{{.PROD_DIR}}"
+        curl --proxy "http://192.168.50.6:8118" --max-time 15 -fsSL -o /dev/null https://domour.space/
