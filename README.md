@@ -19,17 +19,26 @@ Domour Copilot is your personalized AI-powered coding assistant, designed to enh
 
 **Windows (PowerShell):**
 ```powershell
-powershell -ExecutionPolicy ByPass -c "irm https://qtopie.space/install.ps1 | iex"
+powershell -ExecutionPolicy ByPass -c "irm https://domour.space/install.ps1 | iex"
 ```
 
 **macOS / Linux (curl):**
 ```bash
-curl -fsSL https://qtopie.space/install.sh | sh
+curl -fsSL https://domour.space/install.sh | sh
 ```
 
 #### Manual Download
 
-Visit our [official website](https://qtopie.space) to download the specific installer for your platform (`.exe`, `.dmg`, `.deb`/`.rpm`).
+Visit our [official website](https://domour.space) to download the specific installer for your platform (`.exe`, `.dmg`, `.deb`/`.rpm`).
+
+### Contributing Plugins & Skills (`registry` branch)
+
+`main` is the default branch for the website source code. Community plugin and skill submissions belong on the dedicated [`registry` branch](https://github.com/qtopie/domour-copilot/tree/registry):
+
+1. Fork this repository and base your changes on `registry` (do not commit binary archives—host releases externally and submit metadata only).
+2. Add or update `plugins/packages/<plugin-id>/manifest.json` (or under `skills/`).
+3. Open a Pull Request targeting **`registry`**; GitHub Actions will validate the schema, remote `sha256` checksums, and archive safety before merge.
+4. Registry CDN endpoint: `https://cdn.jsdelivr.net/gh/qtopie/domour-copilot@registry/plugins/index.json`
 
 ### Development
 
