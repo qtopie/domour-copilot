@@ -24,7 +24,7 @@ jobs:
       - name: Validate manifests and verify changed remote packages
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            CHANGED=$(git diff --name-only origin/registry...HEAD -- 'plugins/packages/*/manifest.json' | awk -F/ '{print $3}' | sort -u)
+            CHANGED=$(git diff --name-only origin/registry...HEAD -- 'vendor/plugins/*/manifest.json' 'community/plugins/*/manifest.json' | awk -F/ '{print $3}' | sort -u)
             if [ -n "$CHANGED" ]; then
               python3 scripts/validate_and_build.py --verify-remote $CHANGED
             else

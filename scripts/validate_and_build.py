@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate registry manifests, verify remote SHA-256/archive safety, and build plugins/index.json."""
+"""Validate registry manifests (vendor/plugins + community/plugins), verify remote SHA-256/archive safety, and build plugins/index.json."""
 
 import argparse
 import hashlib
@@ -13,10 +13,10 @@ import urllib.request
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PACKAGES_DIR = os.path.join(ROOT, "plugins", "packages")
 INDEX_PATH = os.path.join(ROOT, "plugins", "index.json")
-TEMPLATE = "https://cdn.jsdelivr.net/gh/qtopie/domour-copilot@registry/plugins/packages/{id}/manifest.json"
+CDN_BASE = "https://cdn.jsdelivr.net/gh/qtopie/domour-copilot@registry"
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+SOURCES = ("vendor", "community")
 
 
 def validate_manifest(pkg_dir_name: str, data: dict) -> list[str]:
@@ -86,52 +86,74 @@ def main() -> int:
     parser.add_argument("--write-index", action="store_true", help="Write regenerated plugins/index.json")
     args = parser.parse_args()
 
-    if not os.path.isdir(PACKAGES_DIR):
-        print(f"[FAIL] missing {PACKAGES_DIR}", file=sys.stderr)
-        return 1
-
     slim_plugins = []
+    seen_ids: dict[str, str] = {}
     failures = 0
     verify_set = set(args.verify_remote) if args.verify_remote is not None else None
 
-    for pkg_name in sorted(os.listdir(PACKAGES_DIR)):
-        mpath = os.path.join(PACKAGES_DIR, pkg_name, "manifest.json")
-        if not os.path.isfile(mpath):
-            print(f"[FAIL] {pkg_name}: missing manifest.json", file=sys.stderr)
-            failures += 1
+    for source in SOURCES:
+        src_dir = os.path.join(ROOT, source, "plugins")
+        if not os.path.isdir(src_dir):
             continue
-        try:
-            with open(mpath, "r", encoding="utf-8") as f:
-                data = json.load(f)
-        except Exception as exc:
-            print(f"[FAIL] {pkg_name}: invalid JSON: {exc}", file=sys.stderr)
-            failures += 1
-            continue
+        for pkg_name in sorted(os.listdir(src_dir)):
+            pkg_path = os.path.join(src_dir, pkg_name)
+            if not os.path.isdir(pkg_path) or pkg_name.startswith("."):
+                continue
+            mpath = os.path.join(pkg_path, "manifest.json")
+            if not os.path.isfile(mpath):
+                print(f"[FAIL] {source}/plugins/{pkg_name}: missing manifest.json", file=sys.stderr)
+                failures += 1
+                continue
+            try:
+                with open(mpath, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+            except Exception as exc:
+                print(f"[FAIL] {source}/plugins/{pkg_name}: invalid JSON: {exc}", file=sys.stderr)
+                failures += 1
+                continue
 
-        errs = validate_manifest(pkg_name, data)
-        if errs:
-            for e in errs:
-                print(f"[FAIL] {pkg_name}: {e}", file=sys.stderr)
-            failures += 1
-            continue
+            errs = validate_manifest(pkg_name, data)
+            if errs:
+                for e in errs:
+                    print(f"[FAIL] {source}/plugins/{pkg_name}: {e}", file=sys.stderr)
+                failures += 1
+                continue
 
-        if verify_set is not None and (len(verify_set) == 0 or pkg_name in verify_set):
-            for plat, dl in data["downloads"].items():
-                try:
-                    verify_remote_archive(dl["url"].strip(), dl["sha256"].strip().lower())
-                    print(f"[PASS] {pkg_name} [{plat}] verified")
-                except Exception as exc:
-                    print(f"[FAIL] {pkg_name} [{plat}]: {exc}", file=sys.stderr)
-                    failures += 1
+            pid = data["id"]
+            if pid in seen_ids:
+                print(f"[FAIL] {source}/plugins/{pid}: duplicate plugin id (already in {seen_ids[pid]})", file=sys.stderr)
+                failures += 1
+                continue
+            seen_ids[pid] = source
 
-        entry = {"id": data["id"], "name": data["name"], "version": data["version"]}
-        for k in ("type", "category", "description"):
-            if data.get(k):
-                entry[k] = data[k]
-        slim_plugins.append(entry)
+            if verify_set is not None and (len(verify_set) == 0 or pid in verify_set):
+                for plat, dl in data["downloads"].items():
+                    try:
+                        verify_remote_archive(dl["url"].strip(), dl["sha256"].strip().lower())
+                        print(f"[PASS] {source}/plugins/{pid} [{plat}] verified")
+                    except Exception as exc:
+                        print(f"[FAIL] {source}/plugins/{pid} [{plat}]: {exc}", file=sys.stderr)
+                        failures += 1
+
+            entry = {
+                "id": pid,
+                "name": data["name"],
+                "version": data["version"],
+                "source": source,
+                "manifest_url": f"{CDN_BASE}/{source}/plugins/{pid}/manifest.json",
+            }
+            for k in ("type", "category", "description"):
+                if data.get(k):
+                    entry[k] = data[k]
+            slim_plugins.append(entry)
 
     if args.write_index and failures == 0:
-        out = {"version": 1, "manifest_url_template": TEMPLATE, "plugins": slim_plugins}
+        os.makedirs(os.path.dirname(INDEX_PATH), exist_ok=True)
+        out = {
+            "version": 1,
+            "manifest_url_template": f"{CDN_BASE}/vendor/plugins/{{id}}/manifest.json",
+            "plugins": slim_plugins,
+        }
         with open(INDEX_PATH, "w", encoding="utf-8") as f:
             json.dump(out, f, indent=2, ensure_ascii=False)
             f.write("\n")
