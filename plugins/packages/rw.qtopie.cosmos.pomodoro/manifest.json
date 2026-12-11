@@ -1,0 +1,47 @@
+{
+  "id": "rw.qtopie.cosmos.pomodoro",
+  "name": "Pomodoro Timer",
+  "version": "0.1.1",
+  "type": "ui",
+  "category": "productivity",
+  "description": "Focus timer and Pomodoro session companion for Domour Assistant.",
+  "capabilities": [
+    "ui",
+    "lifecycle"
+  ],
+  "target_hosts": [
+    "cosmos-assistant",
+    "cosmos-star"
+  ],
+  "widgets": [
+    {
+      "id": "compact",
+      "name": "Pomodoro Compact",
+      "description": "Compact countdown widget for inline header or sidebar status.",
+      "size": "compact",
+      "target_slots": [
+        "inline",
+        "sidebar"
+      ],
+      "entrypoint": "index.html?widget=compact"
+    },
+    {
+      "id": "card",
+      "name": "Pomodoro Card",
+      "description": "Full Pomodoro timer control card.",
+      "size": "card",
+      "target_slots": [
+        "card",
+        "panel"
+      ],
+      "entrypoint": "index.html?widget=card"
+    }
+  ],
+  "manifest_url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.pomodoro/manifest.json",
+  "downloads": {
+    "linux/amd64": {
+      "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.pomodoro/0.1.1/pomodoro-timer_0.1.1_linux-amd64.tar.gz",
+      "sha256": "2a7610b74363da46c89fa9bc52e8a87559aa0753f591c87c71d29eb83f64a1e6"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "rw.qtopie.cosmos.note",
+  "name": "DomourNote Project Management",
+  "version": "1.0.1",
+  "type": "ui",
+  "category": "productivity",
+  "description": "Knowledge graph, bi-directional notes, and Kanban milestones extension.",
+  "capabilities": [
+    "ui",
+    "lifecycle",
+    "project.management"
+  ],
+  "target_hosts": [
+    "cosmos-assistant",
+    "cosmos-star"
+  ],
+  "widgets": [
+    {
+      "id": "compact",
+      "name": "DomourNote Compact",
+      "description": "Compact quick-note & task summary.",
+      "size": "compact",
+      "target_slots": [
+        "inline",
+        "sidebar"
+      ],
+      "entrypoint": "index.html?widget=compact"
+    },
+    {
+      "id": "card",
+      "name": "DomourNote Card",
+      "description": "Full DomourNote dashboard card.",
+      "size": "card",
+      "target_slots": [
+        "card",
+        "panel"
+      ],
+      "entrypoint": "index.html?widget=card"
+    }
+  ],
+  "manifest_url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.note/manifest.json",
+  "downloads": {
+    "linux/amd64": {
+      "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.note/1.0.1/domournote-project-management_1.0.1_linux-amd64.tar.gz",
+      "sha256": "3f8e8ca5fda58bbedd39178a10ba10c331ee6704a855d0c9fd3ef0738bbac814"
+    }
+  }
+}

@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Validate registry manifests, verify remote SHA-256/archive safety, and build plugins/index.json."""
+
+import argparse
+import hashlib
+import io
+import json
+import os
+import re
+import sys
+import tarfile
+import urllib.request
+import zipfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PACKAGES_DIR = os.path.join(ROOT, "plugins", "packages")
+INDEX_PATH = os.path.join(ROOT, "plugins", "index.json")
+TEMPLATE = "https://cdn.jsdelivr.net/gh/qtopie/domour-copilot@registry/plugins/packages/{id}/manifest.json"
+SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+
+
+def validate_manifest(pkg_dir_name: str, data: dict) -> list[str]:
+    errs = []
+    pid = data.get("id")
+    if not isinstance(pid, str) or not pid.strip():
+        errs.append("missing non-empty 'id'")
+    elif pid != pkg_dir_name:
+        errs.append(f"manifest id {pid!r} does not match directory {pkg_dir_name!r}")
+
+    for field in ("name", "version"):
+        val = data.get(field)
+        if not isinstance(val, str) or not val.strip():
+            errs.append(f"missing non-empty '{field}'")
+
+    downloads = data.get("downloads")
+    if not isinstance(downloads, dict) or not downloads:
+        errs.append("missing non-empty 'downloads' map")
+    else:
+        for plat, dl in downloads.items():
+            if not isinstance(dl, dict):
+                errs.append(f"downloads[{plat!r}] must be an object")
+                continue
+            url = (dl.get("url") or "").strip()
+            sha = (dl.get("sha256") or "").strip().lower()
+            if not url.startswith("https://"):
+                errs.append(f"downloads[{plat!r}].url must start with https://")
+            if not SHA256_RE.match(sha):
+                errs.append(f"downloads[{plat!r}].sha256 must be 64 lowercase hex chars")
+    return errs
+
+
+def verify_remote_archive(url: str, expected_sha: str) -> None:
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "domour-registry-ci/1.0", "Cache-Control": "no-cache"},
+    )
+    h = hashlib.sha256()
+    buf = io.BytesIO()
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        while True:
+            chunk = resp.read(65536)
+            if not chunk:
+                break
+            h.update(chunk)
+            buf.write(chunk)
+    actual = h.hexdigest()
+    if actual != expected_sha:
+        raise ValueError(f"sha256 mismatch for {url}: expected {expected_sha}, got {actual}")
+
+    buf.seek(0)
+    if url.endswith(".zip"):
+        with zipfile.ZipFile(buf) as zf:
+            for name in zf.namelist():
+                if name.startswith("/") or ".." in name.split("/"):
+                    raise ValueError(f"unsafe zip entry path: {name}")
+    elif url.endswith(".tar.gz") or url.endswith(".tgz"):
+        with tarfile.open(fileobj=buf, mode="r:gz") as tf:
+            for m in tf.getmembers():
+                if m.name.startswith("/") or ".." in m.name.split("/"):
+                    raise ValueError(f"unsafe tar entry path: {m.name}")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--verify-remote", nargs="*", default=None, help="Verify remote archives for given plugin IDs (or all if empty)")
+    parser.add_argument("--write-index", action="store_true", help="Write regenerated plugins/index.json")
+    args = parser.parse_args()
+
+    if not os.path.isdir(PACKAGES_DIR):
+        print(f"[FAIL] missing {PACKAGES_DIR}", file=sys.stderr)
+        return 1
+
+    slim_plugins = []
+    failures = 0
+    verify_set = set(args.verify_remote) if args.verify_remote is not None else None
+
+    for pkg_name in sorted(os.listdir(PACKAGES_DIR)):
+        mpath = os.path.join(PACKAGES_DIR, pkg_name, "manifest.json")
+        if not os.path.isfile(mpath):
+            print(f"[FAIL] {pkg_name}: missing manifest.json", file=sys.stderr)
+            failures += 1
+            continue
+        try:
+            with open(mpath, "r", encoding="utf-8") as f:
+                data = json.load(f)
+        except Exception as exc:
+            print(f"[FAIL] {pkg_name}: invalid JSON: {exc}", file=sys.stderr)
+            failures += 1
+            continue
+
+        errs = validate_manifest(pkg_name, data)
+        if errs:
+            for e in errs:
+                print(f"[FAIL] {pkg_name}: {e}", file=sys.stderr)
+            failures += 1
+            continue
+
+        if verify_set is not None and (len(verify_set) == 0 or pkg_name in verify_set):
+            for plat, dl in data["downloads"].items():
+                try:
+                    verify_remote_archive(dl["url"].strip(), dl["sha256"].strip().lower())
+                    print(f"[PASS] {pkg_name} [{plat}] verified")
+                except Exception as exc:
+                    print(f"[FAIL] {pkg_name} [{plat}]: {exc}", file=sys.stderr)
+                    failures += 1
+
+        entry = {"id": data["id"], "name": data["name"], "version": data["version"]}
+        for k in ("type", "category", "description"):
+            if data.get(k):
+                entry[k] = data[k]
+        slim_plugins.append(entry)
+
+    if args.write_index and failures == 0:
+        out = {"version": 1, "manifest_url_template": TEMPLATE, "plugins": slim_plugins}
+        with open(INDEX_PATH, "w", encoding="utf-8") as f:
+            json.dump(out, f, indent=2, ensure_ascii=False)
+            f.write("\n")
+        print(f"[OK] wrote {INDEX_PATH} ({len(slim_plugins)} plugins)")
+
+    return 1 if failures > 0 else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

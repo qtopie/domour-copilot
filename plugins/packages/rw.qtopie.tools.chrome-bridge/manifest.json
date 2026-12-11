@@ -1,0 +1,23 @@
+{
+  "id": "rw.qtopie.tools.chrome-bridge",
+  "name": "Domour Chrome Bridge",
+  "version": "0.2.1",
+  "type": "tool",
+  "category": "system_bridge",
+  "install_target": "bin_dir",
+  "executable_name": "domour-chrome-bridge",
+  "description": "Native Messaging bridge for Domour Chrome Extension.",
+  "capabilities": [
+    "cli"
+  ],
+  "target_hosts": [
+    "cosmos-assistant"
+  ],
+  "manifest_url": "https://domour.space/plugins/packages/rw.qtopie.tools.chrome-bridge/manifest.json",
+  "downloads": {
+    "linux/amd64": {
+      "url": "https://domour.space/plugins/packages/rw.qtopie.tools.chrome-bridge/0.2.1/domour-chrome-bridge_0.2.1_linux-amd64.tar.gz",
+      "sha256": "17ac3cfc5b86bbc1362d22ae71e8110aaffa73d592a9d877f32615b19fbf8b18"
+    }
+  }
+}

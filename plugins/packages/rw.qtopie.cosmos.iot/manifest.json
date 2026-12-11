@@ -1,0 +1,49 @@
+{
+  "id": "rw.qtopie.cosmos.iot",
+  "name": "Stellar Smart IoT",
+  "version": "0.1.1",
+  "type": "ui",
+  "category": "iot",
+  "description": "Smart home & Matter/Tasmota/Serial IoT control extension.",
+  "capabilities": [
+    "lifecycle",
+    "ui",
+    "iot.control"
+  ],
+  "target_hosts": [
+    "cosmos-assistant",
+    "cosmos-star",
+    "duos"
+  ],
+  "widgets": [
+    {
+      "id": "compact",
+      "name": "IoT Quick Status",
+      "description": "Compact IoT summary widget.",
+      "size": "compact",
+      "target_slots": [
+        "inline",
+        "sidebar"
+      ],
+      "entrypoint": "index.html?widget=compact"
+    },
+    {
+      "id": "card",
+      "name": "IoT Control Panel",
+      "description": "Full Smart IoT control card.",
+      "size": "card",
+      "target_slots": [
+        "card",
+        "panel"
+      ],
+      "entrypoint": "index.html?widget=card"
+    }
+  ],
+  "manifest_url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.iot/manifest.json",
+  "downloads": {
+    "linux/amd64": {
+      "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.iot/0.1.1/stellar-smart-iot_0.1.1_linux-amd64.tar.gz",
+      "sha256": "665adf97c1bfaad3bf5336294b070f29b3033b411766181da0849581d2107bad"
+    }
+  }
+}

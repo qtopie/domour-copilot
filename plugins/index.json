@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "manifest_url_template": "https://cdn.jsdelivr.net/gh/qtopie/domour-copilot@registry/plugins/packages/{id}/manifest.json",
+  "plugins": [
+    {
+      "id": "ext.nas.blackhole",
+      "name": "Blackhole NAS",
+      "version": "1.0.0",
+      "type": "headless",
+      "category": "storage",
+      "description": "Zero-dependency multi-protocol NAS (SMB/NFS/WebDAV) sidecar."
+    },
+    {
+      "id": "rw.qtopie.android-connector",
+      "name": "Android Connector",
+      "version": "0.1.1",
+      "type": "ui",
+      "category": "system_bridge",
+      "description": "Android 泛设备接入与 AI 视窗控制 Sidecar 插件 (ADB自发现/Phone/Watch/TV纳管/Scrcpy低延迟推流/AI静默模式)"
+    },
+    {
+      "id": "rw.qtopie.cosmos.global-insight",
+      "name": "Global Insight",
+      "version": "0.1.1",
+      "type": "ui",
+      "category": "intelligence",
+      "description": "Global Insight: 3D geospatial world news and situational intelligence companion."
+    },
+    {
+      "id": "rw.qtopie.cosmos.iot",
+      "name": "Stellar Smart IoT",
+      "version": "0.1.1",
+      "type": "ui",
+      "category": "iot",
+      "description": "Smart home & Matter/Tasmota/Serial IoT control extension."
+    },
+    {
+      "id": "rw.qtopie.cosmos.maker3d",
+      "name": "Domour 3DMaker",
+      "version": "0.1.0",
+      "type": "headless",
+      "category": "creative",
+      "description": "Domour 3DMaker: Multi-format STL/3MF/SCAD preview, AI modeling, slicing and printer control."
+    },
+    {
+      "id": "rw.qtopie.cosmos.note",
+      "name": "DomourNote Project Management",
+      "version": "1.0.1",
+      "type": "ui",
+      "category": "productivity",
+      "description": "Knowledge graph, bi-directional notes, and Kanban milestones extension."
+    },
+    {
+      "id": "rw.qtopie.cosmos.pomodoro",
+      "name": "Pomodoro Timer",
+      "version": "0.1.1",
+      "type": "ui",
+      "category": "productivity",
+      "description": "Focus timer and Pomodoro session companion for Domour Assistant."
+    },
+    {
+      "id": "rw.qtopie.image-processor",
+      "name": "Image Processor",
+      "version": "1.0.1",
+      "type": "headless",
+      "category": "media",
+      "description": "Local image processing and conversion extension."
+    },
+    {
+      "id": "rw.qtopie.tools.chrome-bridge",
+      "name": "Domour Chrome Bridge",
+      "version": "0.2.1",
+      "type": "tool",
+      "category": "system_bridge",
+      "description": "Native Messaging bridge for Domour Chrome Extension."
+    }
+  ]
+}

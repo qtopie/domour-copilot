@@ -1,0 +1,42 @@
+{
+  "id": "rw.qtopie.android-connector",
+  "name": "Android Connector",
+  "version": "0.1.1",
+  "type": "ui",
+  "category": "system_bridge",
+  "description": "Android 泛设备接入与 AI 视窗控制 Sidecar 插件 (ADB自发现/Phone/Watch/TV纳管/Scrcpy低延迟推流/AI静默模式)",
+  "capabilities": [
+    "ui",
+    "lifecycle",
+    "agent",
+    "android.control",
+    "media.stream"
+  ],
+  "target_hosts": [
+    "cosmos-assistant",
+    "cosmos-star",
+    "duos"
+  ],
+  "widgets": [
+    {
+      "id": "card",
+      "name": "Android 控制卡片",
+      "description": "Android 设备连接与快速控制",
+      "size": "card",
+      "target_slots": [
+        "card",
+        "panel",
+        "full",
+        "workspace"
+      ],
+      "entrypoint": "index.html"
+    }
+  ],
+  "manifest_url": "https://domour.space/plugins/packages/rw.qtopie.android-connector/manifest.json",
+  "downloads": {
+    "all": {
+      "url": "https://domour.space/plugins/packages/rw.qtopie.android-connector/0.1.1/android-connector_0.1.1_all_bundle.tar.gz",
+      "sha256": "290d306bdb55f69a668aff8ffca84cf6ee9972a940394eeb2685ff2b5023ef3c"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "ext.nas.blackhole",
+  "name": "Blackhole NAS",
+  "version": "1.0.0",
+  "type": "headless",
+  "category": "storage",
+  "description": "Zero-dependency multi-protocol NAS (SMB/NFS/WebDAV) sidecar.",
+  "capabilities": [
+    "lifecycle",
+    "storage.nas"
+  ],
+  "target_hosts": [
+    "cosmos-star",
+    "duos",
+    "cosmos-assistant"
+  ],
+  "manifest_url": "https://domour.space/plugins/packages/ext.nas.blackhole/manifest.json",
+  "downloads": {
+    "linux/amd64": {
+      "url": "https://domour.space/plugins/packages/ext.nas.blackhole/1.0.0/blackhole-nas_1.0.0_linux-amd64.tar.gz",
+      "sha256": "4bc28fc1d3a5934d967b4b7baf9c2d7dea5a0f88927193a1e486244f7d630a33"
+    }
+  }
+}

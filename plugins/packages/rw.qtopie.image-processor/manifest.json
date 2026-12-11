@@ -1,0 +1,24 @@
+{
+  "id": "rw.qtopie.image-processor",
+  "name": "Image Processor",
+  "version": "1.0.1",
+  "type": "headless",
+  "category": "media",
+  "description": "Local image processing and conversion extension.",
+  "capabilities": [
+    "lifecycle",
+    "media.image-processor"
+  ],
+  "target_hosts": [
+    "cosmos-assistant",
+    "cosmos-star",
+    "duos"
+  ],
+  "manifest_url": "https://domour.space/plugins/packages/rw.qtopie.image-processor/manifest.json",
+  "downloads": {
+    "linux/amd64": {
+      "url": "https://domour.space/plugins/packages/rw.qtopie.image-processor/1.0.1/image-processor_1.0.1_linux-amd64.tar.gz",
+      "sha256": "f8821570166233cd712a2e5d4b91b9316a302c1a650e438b3217fcd6ce3a71bd"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "rw.qtopie.cosmos.global-insight",
+  "name": "Global Insight",
+  "version": "0.1.1",
+  "type": "ui",
+  "category": "intelligence",
+  "description": "Global Insight: 3D geospatial world news and situational intelligence companion.",
+  "capabilities": [
+    "ui",
+    "agent",
+    "lifecycle"
+  ],
+  "target_hosts": [
+    "cosmos-assistant",
+    "cosmos-star"
+  ],
+  "widgets": [
+    {
+      "id": "compact",
+      "name": "全球要闻速递",
+      "description": "实时全球时事地理资讯速递与热点简报",
+      "size": "compact",
+      "target_slots": [
+        "inline",
+        "sidebar"
+      ],
+      "entrypoint": "index.html?view=widget&widget_id=compact"
+    },
+    {
+      "id": "card",
+      "name": "全球态势卡片",
+      "description": "大洲热点资讯与分类时事概览",
+      "size": "card",
+      "target_slots": [
+        "card",
+        "panel"
+      ],
+      "entrypoint": "index.html?view=widget&widget_id=card"
+    }
+  ],
+  "manifest_url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.global-insight/manifest.json",
+  "downloads": {
+    "linux/amd64": {
+      "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.global-insight/0.1.1/global-insight_0.1.1_linux-amd64.tar.gz",
+      "sha256": "e55b39c02e7cd655146ec7592e048568c62ddac26c6d375e56ebb715083ad234"
+    }
+  }
+}
