@@ -11,10 +11,8 @@ vendor/
 community/
   plugins/<plugin-id>/manifest.json   # Community-contributed plugins
   skills/<skill-name>/SKILL.md        # Community-contributed agent skills
-plugins/
-  index.json                          # Auto-generated unified plugin catalog
-skills/
-  index.json                          # Agent skills catalog
+plugins.json                          # Auto-generated unified plugin catalog
+skills.json                           # Agent skills catalog
 scripts/
   validate_and_build.py               # Schema, SHA-256, and index generator
 .github/workflows/
@@ -34,9 +32,9 @@ scripts/
 3. **Agent Skills**: Add `community/skills/<skill-name>/SKILL.md` (with YAML frontmatter `name` and `description`) plus any lightweight supporting references/scripts.
 4. Open a Pull Request targeting **`registry`**.
    - GitHub Actions automatically validates manifest schemas, checks for duplicate IDs across `vendor` and `community`, verifies remote `sha256` checksums, and scans archives for path-traversal issues.
-   - Once merged, `plugins/index.json` is regenerated automatically.
+   - Once merged, `plugins.json` is regenerated automatically.
 
 ## Registry Endpoints
 
-- **Plugins Index (jsDelivr CDN):** `https://cdn.jsdelivr.net/gh/qtopie/domour-copilot@registry/plugins/index.json`
-- **Skills Index (jsDelivr CDN):** `https://cdn.jsdelivr.net/gh/qtopie/domour-copilot@registry/skills/index.json`
+- **Plugins Index (jsDelivr CDN):** `https://cdn.jsdelivr.net/gh/qtopie/domour-copilot@registry/plugins.json`
+- **Skills Index (jsDelivr CDN):** `https://cdn.jsdelivr.net/gh/qtopie/domour-copilot@registry/skills.json`

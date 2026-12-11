@@ -13,7 +13,7 @@ import urllib.request
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-INDEX_PATH = os.path.join(ROOT, "plugins", "index.json")
+INDEX_PATH = os.path.join(ROOT, "plugins.json")
 CDN_BASE = "https://cdn.jsdelivr.net/gh/qtopie/domour-copilot@registry"
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 SOURCES = ("vendor", "community")
