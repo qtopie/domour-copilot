@@ -24,7 +24,13 @@ scripts/
 ## Contributing a Plugin or Skill
 
 1. Fork this repository and base your branch on `registry`.
-2. **Plugins**: Host compiled archives (`.tar.gz` / `.zip`) externally (e.g., GitHub Releases or CDN) and add `community/plugins/<plugin-id>/manifest.json` (do not commit binary archives).
+2. **Plugins**: Host compiled archives (`.tar.gz` / `.zip`) externally (e.g., GitHub Releases or CDN) and add `community/plugins/<plugin-id>/manifest.json` (do not commit binary archives). Include `locales` for multi-language metadata (`en` and `zh-CN`):
+   ```json
+   "locales": {
+     "en": { "name": "My Plugin", "description": "English summary." },
+     "zh-CN": { "name": "我的插件", "description": "中文简介。" }
+   }
+   ```
 3. **Agent Skills**: Add `community/skills/<skill-name>/SKILL.md` (with YAML frontmatter `name` and `description`) plus any lightweight supporting references/scripts.
 4. Open a Pull Request targeting **`registry`**.
    - GitHub Actions automatically validates manifest schemas, checks for duplicate IDs across `vendor` and `community`, verifies remote `sha256` checksums, and scans archives for path-traversal issues.

@@ -10,7 +10,17 @@
       "manifest_url": "https://cdn.jsdelivr.net/gh/qtopie/domour-copilot@registry/vendor/plugins/ext.nas.blackhole/manifest.json",
       "type": "headless",
       "category": "storage",
-      "description": "Zero-dependency multi-protocol NAS (SMB/NFS/WebDAV) sidecar."
+      "description": "Zero-dependency multi-protocol NAS (SMB/NFS/WebDAV) sidecar.",
+      "locales": {
+        "en": {
+          "name": "Blackhole NAS",
+          "description": "Zero-dependency multi-protocol NAS (SMB/NFS/WebDAV) sidecar."
+        },
+        "zh-CN": {
+          "name": "NAS 黑洞存储",
+          "description": "局域网 NAS 存储挂载、文件归档与同步管理插件。"
+        }
+      }
     },
     {
       "id": "rw.qtopie.android-connector",
@@ -20,7 +30,17 @@
       "manifest_url": "https://cdn.jsdelivr.net/gh/qtopie/domour-copilot@registry/vendor/plugins/rw.qtopie.android-connector/manifest.json",
       "type": "ui",
       "category": "system_bridge",
-      "description": "Android 泛设备接入与 AI 视窗控制 Sidecar 插件 (ADB自发现/Phone/Watch/TV纳管/Scrcpy低延迟推流/AI静默模式)"
+      "description": "Android 泛设备接入与 AI 视窗控制 Sidecar 插件 (ADB自发现/Phone/Watch/TV纳管/Scrcpy低延迟推流/AI静默模式)",
+      "locales": {
+        "en": {
+          "name": "Android Connector",
+          "description": "Android 泛设备接入与 AI 视窗控制 Sidecar 插件 (ADB自发现/Phone/Watch/TV纳管/Scrcpy低延迟推流/AI静默模式)"
+        },
+        "zh-CN": {
+          "name": "Android 连接器",
+          "description": "Android 设备调试、屏幕镜像与文件传输连接插件。"
+        }
+      }
     },
     {
       "id": "rw.qtopie.cosmos.global-insight",
@@ -30,7 +50,17 @@
       "manifest_url": "https://cdn.jsdelivr.net/gh/qtopie/domour-copilot@registry/vendor/plugins/rw.qtopie.cosmos.global-insight/manifest.json",
       "type": "ui",
       "category": "intelligence",
-      "description": "Global Insight: 3D geospatial world news and situational intelligence companion."
+      "description": "Global Insight: 3D geospatial world news and situational intelligence companion.",
+      "locales": {
+        "en": {
+          "name": "Global Insight",
+          "description": "Global Insight: 3D geospatial world news and situational intelligence companion."
+        },
+        "zh-CN": {
+          "name": "全球财经洞察",
+          "description": "市场行情追踪、持仓分析与财经资讯聚合插件。"
+        }
+      }
     },
     {
       "id": "rw.qtopie.cosmos.iot",
@@ -40,7 +70,17 @@
       "manifest_url": "https://cdn.jsdelivr.net/gh/qtopie/domour-copilot@registry/vendor/plugins/rw.qtopie.cosmos.iot/manifest.json",
       "type": "ui",
       "category": "iot",
-      "description": "Smart home & Matter/Tasmota/Serial IoT control extension."
+      "description": "Smart home & Matter/Tasmota/Serial IoT control extension.",
+      "locales": {
+        "en": {
+          "name": "Stellar Smart IoT",
+          "description": "Smart home & Matter/Tasmota/Serial IoT control extension."
+        },
+        "zh-CN": {
+          "name": "智能家居控制",
+          "description": "全屋 IoT 设备状态监控、开关调节与情景联动插件。"
+        }
+      }
     },
     {
       "id": "rw.qtopie.cosmos.maker3d",
@@ -50,7 +90,17 @@
       "manifest_url": "https://cdn.jsdelivr.net/gh/qtopie/domour-copilot@registry/vendor/plugins/rw.qtopie.cosmos.maker3d/manifest.json",
       "type": "headless",
       "category": "creative",
-      "description": "Domour 3DMaker: Multi-format STL/3MF/SCAD preview, AI modeling, slicing and printer control."
+      "description": "Domour 3DMaker: Multi-format STL/3MF/SCAD preview, AI modeling, slicing and printer control.",
+      "locales": {
+        "en": {
+          "name": "Domour 3DMaker",
+          "description": "Domour 3DMaker: Multi-format STL/3MF/SCAD preview, AI modeling, slicing and printer control."
+        },
+        "zh-CN": {
+          "name": "3D 造物工坊",
+          "description": "面向创客的 3D 模型生成、预览与打印工作台插件。"
+        }
+      }
     },
     {
       "id": "rw.qtopie.cosmos.note",
@@ -60,7 +110,17 @@
       "manifest_url": "https://cdn.jsdelivr.net/gh/qtopie/domour-copilot@registry/vendor/plugins/rw.qtopie.cosmos.note/manifest.json",
       "type": "ui",
       "category": "productivity",
-      "description": "Knowledge graph, bi-directional notes, and Kanban milestones extension."
+      "description": "Knowledge graph, bi-directional notes, and Kanban milestones extension.",
+      "locales": {
+        "en": {
+          "name": "DomourNote Project Management",
+          "description": "Knowledge graph, bi-directional notes, and Kanban milestones extension."
+        },
+        "zh-CN": {
+          "name": "DomourNote 笔记",
+          "description": "双链知识库、目标里程碑与看板任务管理插件。"
+        }
+      }
     },
     {
       "id": "rw.qtopie.cosmos.pomodoro",
@@ -70,7 +130,17 @@
       "manifest_url": "https://cdn.jsdelivr.net/gh/qtopie/domour-copilot@registry/vendor/plugins/rw.qtopie.cosmos.pomodoro/manifest.json",
       "type": "ui",
       "category": "productivity",
-      "description": "Focus timer and Pomodoro session companion for Domour Assistant."
+      "description": "Focus timer and Pomodoro session companion for Domour Assistant.",
+      "locales": {
+        "en": {
+          "name": "Pomodoro Timer",
+          "description": "Focus timer and Pomodoro session companion for Domour Assistant."
+        },
+        "zh-CN": {
+          "name": "番茄钟",
+          "description": "Domour Assistant 专注计时与番茄工作法助手。"
+        }
+      }
     },
     {
       "id": "rw.qtopie.image-processor",
@@ -80,7 +150,17 @@
       "manifest_url": "https://cdn.jsdelivr.net/gh/qtopie/domour-copilot@registry/vendor/plugins/rw.qtopie.image-processor/manifest.json",
       "type": "headless",
       "category": "media",
-      "description": "Local image processing and conversion extension."
+      "description": "Local image processing and conversion extension.",
+      "locales": {
+        "en": {
+          "name": "Image Processor",
+          "description": "Local image processing and conversion extension."
+        },
+        "zh-CN": {
+          "name": "图像处理器",
+          "description": "轻量级本地图片裁剪、缩放与格式转换插件。"
+        }
+      }
     },
     {
       "id": "rw.qtopie.tools.chrome-bridge",
@@ -90,7 +170,17 @@
       "manifest_url": "https://cdn.jsdelivr.net/gh/qtopie/domour-copilot@registry/vendor/plugins/rw.qtopie.tools.chrome-bridge/manifest.json",
       "type": "tool",
       "category": "system_bridge",
-      "description": "Native Messaging bridge for Domour Chrome Extension."
+      "description": "Native Messaging bridge for Domour Chrome Extension.",
+      "locales": {
+        "en": {
+          "name": "Domour Chrome Bridge",
+          "description": "Native Messaging bridge for Domour Chrome Extension."
+        },
+        "zh-CN": {
+          "name": "Chrome 桥接工具",
+          "description": "连接本地 Chrome 浏览器的标签页、DOM 与调试桥接工具。"
+        }
+      }
     }
   ]
 }

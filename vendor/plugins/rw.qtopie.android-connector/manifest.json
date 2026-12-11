@@ -38,5 +38,15 @@
       "url": "https://domour.space/plugins/packages/rw.qtopie.android-connector/0.1.1/android-connector_0.1.1_all_bundle.tar.gz",
       "sha256": "290d306bdb55f69a668aff8ffca84cf6ee9972a940394eeb2685ff2b5023ef3c"
     }
+  },
+  "locales": {
+    "en": {
+      "name": "Android Connector",
+      "description": "Android 泛设备接入与 AI 视窗控制 Sidecar 插件 (ADB自发现/Phone/Watch/TV纳管/Scrcpy低延迟推流/AI静默模式)"
+    },
+    "zh-CN": {
+      "name": "Android 连接器",
+      "description": "Android 设备调试、屏幕镜像与文件传输连接插件。"
+    }
   }
 }

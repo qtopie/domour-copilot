@@ -20,5 +20,15 @@
       "url": "https://domour.space/plugins/packages/rw.qtopie.image-processor/1.0.1/image-processor_1.0.1_linux-amd64.tar.gz",
       "sha256": "f8821570166233cd712a2e5d4b91b9316a302c1a650e438b3217fcd6ce3a71bd"
     }
+  },
+  "locales": {
+    "en": {
+      "name": "Image Processor",
+      "description": "Local image processing and conversion extension."
+    },
+    "zh-CN": {
+      "name": "图像处理器",
+      "description": "轻量级本地图片裁剪、缩放与格式转换插件。"
+    }
   }
 }

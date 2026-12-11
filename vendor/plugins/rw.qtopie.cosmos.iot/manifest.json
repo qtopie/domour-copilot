@@ -45,5 +45,15 @@
       "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.iot/0.1.1/stellar-smart-iot_0.1.1_linux-amd64.tar.gz",
       "sha256": "665adf97c1bfaad3bf5336294b070f29b3033b411766181da0849581d2107bad"
     }
+  },
+  "locales": {
+    "en": {
+      "name": "Stellar Smart IoT",
+      "description": "Smart home & Matter/Tasmota/Serial IoT control extension."
+    },
+    "zh-CN": {
+      "name": "智能家居控制",
+      "description": "全屋 IoT 设备状态监控、开关调节与情景联动插件。"
+    }
   }
 }

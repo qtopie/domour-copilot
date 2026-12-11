@@ -72,5 +72,15 @@
       "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.maker3d/0.1.0/domour-3dmaker_0.1.0_windows-amd64.zip",
       "sha256": "76d80a5010d9a7a27dbddd1f99009f69c2d0d4738c692cd2349e99eb3c20bf8f"
     }
+  },
+  "locales": {
+    "en": {
+      "name": "Domour 3DMaker",
+      "description": "Domour 3DMaker: Multi-format STL/3MF/SCAD preview, AI modeling, slicing and printer control."
+    },
+    "zh-CN": {
+      "name": "3D 造物工坊",
+      "description": "面向创客的 3D 模型生成、预览与打印工作台插件。"
+    }
   }
 }

@@ -20,5 +20,15 @@
       "url": "https://domour.space/plugins/packages/ext.nas.blackhole/1.0.0/blackhole-nas_1.0.0_linux-amd64.tar.gz",
       "sha256": "4bc28fc1d3a5934d967b4b7baf9c2d7dea5a0f88927193a1e486244f7d630a33"
     }
+  },
+  "locales": {
+    "en": {
+      "name": "Blackhole NAS",
+      "description": "Zero-dependency multi-protocol NAS (SMB/NFS/WebDAV) sidecar."
+    },
+    "zh-CN": {
+      "name": "NAS 黑洞存储",
+      "description": "局域网 NAS 存储挂载、文件归档与同步管理插件。"
+    }
   }
 }

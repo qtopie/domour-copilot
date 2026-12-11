@@ -44,5 +44,15 @@
       "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.note/1.0.1/domournote-project-management_1.0.1_linux-amd64.tar.gz",
       "sha256": "3f8e8ca5fda58bbedd39178a10ba10c331ee6704a855d0c9fd3ef0738bbac814"
     }
+  },
+  "locales": {
+    "en": {
+      "name": "DomourNote Project Management",
+      "description": "Knowledge graph, bi-directional notes, and Kanban milestones extension."
+    },
+    "zh-CN": {
+      "name": "DomourNote 笔记",
+      "description": "双链知识库、目标里程碑与看板任务管理插件。"
+    }
   }
 }

@@ -19,5 +19,15 @@
       "url": "https://domour.space/plugins/packages/rw.qtopie.tools.chrome-bridge/0.2.1/domour-chrome-bridge_0.2.1_linux-amd64.tar.gz",
       "sha256": "17ac3cfc5b86bbc1362d22ae71e8110aaffa73d592a9d877f32615b19fbf8b18"
     }
+  },
+  "locales": {
+    "en": {
+      "name": "Domour Chrome Bridge",
+      "description": "Native Messaging bridge for Domour Chrome Extension."
+    },
+    "zh-CN": {
+      "name": "Chrome 桥接工具",
+      "description": "连接本地 Chrome 浏览器的标签页、DOM 与调试桥接工具。"
+    }
   }
 }

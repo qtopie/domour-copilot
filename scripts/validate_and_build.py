@@ -32,6 +32,17 @@ def validate_manifest(pkg_dir_name: str, data: dict) -> list[str]:
         if not isinstance(val, str) or not val.strip():
             errs.append(f"missing non-empty '{field}'")
 
+    locales = data.get("locales")
+    if locales is not None:
+        if not isinstance(locales, dict):
+            errs.append("'locales' must be an object mapping locale codes (e.g. 'en', 'zh-CN')")
+        else:
+            for lang, loc_obj in locales.items():
+                if not isinstance(loc_obj, dict) or not isinstance(loc_obj.get("name"), str) or not loc_obj["name"].strip():
+                    errs.append(f"locales[{lang!r}].name must be a non-empty string")
+                if not isinstance(loc_obj.get("description", ""), str):
+                    errs.append(f"locales[{lang!r}].description must be a string")
+
     downloads = data.get("downloads")
     if not isinstance(downloads, dict) or not downloads:
         errs.append("missing non-empty 'downloads' map")
@@ -142,7 +153,7 @@ def main() -> int:
                 "source": source,
                 "manifest_url": f"{CDN_BASE}/{source}/plugins/{pid}/manifest.json",
             }
-            for k in ("type", "category", "description"):
+            for k in ("type", "category", "description", "locales"):
                 if data.get(k):
                     entry[k] = data[k]
             slim_plugins.append(entry)

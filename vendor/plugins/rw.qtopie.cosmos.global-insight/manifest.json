@@ -44,5 +44,15 @@
       "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.global-insight/0.1.1/global-insight_0.1.1_linux-amd64.tar.gz",
       "sha256": "e55b39c02e7cd655146ec7592e048568c62ddac26c6d375e56ebb715083ad234"
     }
+  },
+  "locales": {
+    "en": {
+      "name": "Global Insight",
+      "description": "Global Insight: 3D geospatial world news and situational intelligence companion."
+    },
+    "zh-CN": {
+      "name": "全球财经洞察",
+      "description": "市场行情追踪、持仓分析与财经资讯聚合插件。"
+    }
   }
 }

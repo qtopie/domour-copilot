@@ -43,5 +43,15 @@
       "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.pomodoro/0.1.1/pomodoro-timer_0.1.1_linux-amd64.tar.gz",
       "sha256": "2a7610b74363da46c89fa9bc52e8a87559aa0753f591c87c71d29eb83f64a1e6"
     }
+  },
+  "locales": {
+    "en": {
+      "name": "Pomodoro Timer",
+      "description": "Focus timer and Pomodoro session companion for Domour Assistant."
+    },
+    "zh-CN": {
+      "name": "番茄钟",
+      "description": "Domour Assistant 专注计时与番茄工作法助手。"
+    }
   }
 }
