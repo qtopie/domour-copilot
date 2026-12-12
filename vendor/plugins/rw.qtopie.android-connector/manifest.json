@@ -32,11 +32,11 @@
       "entrypoint": "index.html"
     }
   ],
-  "manifest_url": "https://domour.space/plugins/packages/rw.qtopie.android-connector/manifest.json",
+  "manifest_url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0-beta/rw.qtopie.android-connector/manifest.json",
   "downloads": {
     "all": {
-      "url": "https://domour.space/plugins/packages/rw.qtopie.android-connector/0.1.1/android-connector_0.1.1_all_bundle.tar.gz",
-      "sha256": "290d306bdb55f69a668aff8ffca84cf6ee9972a940394eeb2685ff2b5023ef3c"
+      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0-beta/android-connector_0.1.1_all_bundle.tar.gz",
+      "sha256": "54098231f5c0001934df17404997d949b21891ec266624395a3851510c55eb87"
     }
   },
   "locales": {
