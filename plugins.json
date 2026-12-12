@@ -3,26 +3,6 @@
   "manifest_url_template": "https://cdn.jsdelivr.net/gh/qtopie/domour-copilot@registry/vendor/plugins/{id}/manifest.json",
   "plugins": [
     {
-      "id": "ext.nas.blackhole",
-      "name": "Blackhole NAS",
-      "version": "1.0.0",
-      "source": "vendor",
-      "manifest_url": "https://cdn.jsdelivr.net/gh/qtopie/domour-copilot@registry/vendor/plugins/ext.nas.blackhole/manifest.json",
-      "type": "headless",
-      "category": "storage",
-      "description": "Zero-dependency multi-protocol NAS (SMB/NFS/WebDAV) sidecar.",
-      "locales": {
-        "en": {
-          "name": "Blackhole NAS",
-          "description": "Zero-dependency multi-protocol NAS (SMB/NFS/WebDAV) sidecar."
-        },
-        "zh-CN": {
-          "name": "NAS 黑洞存储",
-          "description": "局域网 NAS 存储挂载、文件归档与同步管理插件。"
-        }
-      }
-    },
-    {
       "id": "rw.qtopie.android-connector",
       "name": "Android Connector",
       "version": "0.1.1",
@@ -39,6 +19,26 @@
         "zh-CN": {
           "name": "Android 连接器",
           "description": "Android 设备调试、屏幕镜像与文件传输连接插件。"
+        }
+      }
+    },
+    {
+      "id": "rw.qtopie.cosmos.blackhole",
+      "name": "Blackhole NAS",
+      "version": "1.0.0",
+      "source": "vendor",
+      "manifest_url": "https://cdn.jsdelivr.net/gh/qtopie/domour-copilot@registry/vendor/plugins/rw.qtopie.cosmos.blackhole/manifest.json",
+      "type": "headless",
+      "category": "storage",
+      "description": "Zero-dependency multi-protocol NAS (SMB/NFS/WebDAV) sidecar.",
+      "locales": {
+        "en": {
+          "name": "Blackhole NAS",
+          "description": "Zero-dependency multi-protocol NAS (SMB/NFS/WebDAV) sidecar."
+        },
+        "zh-CN": {
+          "name": "NAS 黑洞存储",
+          "description": "局域网 NAS 存储挂载、文件归档与同步管理插件。"
         }
       }
     },
