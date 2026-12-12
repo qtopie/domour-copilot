@@ -36,7 +36,10 @@
   "downloads": {
     "all": {
       "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0-beta/android-connector_0.1.1_all_bundle.tar.gz",
-      "sha256": "54098231f5c0001934df17404997d949b21891ec266624395a3851510c55eb87"
+      "sha256": "54098231f5c0001934df17404997d949b21891ec266624395a3851510c55eb87",
+      "mirrors": [
+        "https://domour.space/plugins/packages/rw.qtopie.android-connector/0.1.1/android-connector_0.1.1_all_bundle.tar.gz"
+      ]
     }
   },
   "locales": {

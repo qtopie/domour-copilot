@@ -54,23 +54,38 @@
   "downloads": {
     "darwin/arm64": {
       "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.maker3d/0.1.0/domour-3dmaker_0.1.0_darwin-arm64.tar.gz",
-      "sha256": "3bd6e7f1bfdbcd84998f764bc4daa53b55cb618f0a767e89177ca53dc120dea4"
+      "sha256": "3bd6e7f1bfdbcd84998f764bc4daa53b55cb618f0a767e89177ca53dc120dea4",
+      "mirrors": [
+        "https://domour.space/plugins/packages/rw.qtopie.cosmos.maker3d/0.1.0/domour-3dmaker_0.1.0_darwin-arm64.tar.gz"
+      ]
     },
     "linux/amd64": {
       "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.maker3d/0.1.0/domour-3dmaker_0.1.0_linux-amd64.tar.gz",
-      "sha256": "8693edf16f673caeade9b812af6db8cdd2614acdcb6a6978865b07f880d9931f"
+      "sha256": "8693edf16f673caeade9b812af6db8cdd2614acdcb6a6978865b07f880d9931f",
+      "mirrors": [
+        "https://domour.space/plugins/packages/rw.qtopie.cosmos.maker3d/0.1.0/domour-3dmaker_0.1.0_linux-amd64.tar.gz"
+      ]
     },
     "linux/arm64": {
       "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.maker3d/0.1.0/domour-3dmaker_0.1.0_linux-arm64.tar.gz",
-      "sha256": "40380a5f669ec044ee6e2e295b012285bb2188c765e61f6537037e4f1d3f44b8"
+      "sha256": "40380a5f669ec044ee6e2e295b012285bb2188c765e61f6537037e4f1d3f44b8",
+      "mirrors": [
+        "https://domour.space/plugins/packages/rw.qtopie.cosmos.maker3d/0.1.0/domour-3dmaker_0.1.0_linux-arm64.tar.gz"
+      ]
     },
     "linux/riscv64": {
       "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.maker3d/0.1.0/domour-3dmaker_0.1.0_linux-riscv64.tar.gz",
-      "sha256": "922aa7989dee68c2df43628c8127ee62a89cf96e27d99c5922a38dd0a60606d2"
+      "sha256": "922aa7989dee68c2df43628c8127ee62a89cf96e27d99c5922a38dd0a60606d2",
+      "mirrors": [
+        "https://domour.space/plugins/packages/rw.qtopie.cosmos.maker3d/0.1.0/domour-3dmaker_0.1.0_linux-riscv64.tar.gz"
+      ]
     },
     "windows/amd64": {
       "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.maker3d/0.1.0/domour-3dmaker_0.1.0_windows-amd64.zip",
-      "sha256": "76d80a5010d9a7a27dbddd1f99009f69c2d0d4738c692cd2349e99eb3c20bf8f"
+      "sha256": "76d80a5010d9a7a27dbddd1f99009f69c2d0d4738c692cd2349e99eb3c20bf8f",
+      "mirrors": [
+        "https://domour.space/plugins/packages/rw.qtopie.cosmos.maker3d/0.1.0/domour-3dmaker_0.1.0_windows-amd64.zip"
+      ]
     }
   },
   "locales": {

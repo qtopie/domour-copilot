@@ -17,23 +17,38 @@
   "downloads": {
     "darwin/arm64": {
       "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0-beta/domour-chrome-bridge_0.2.1_darwin-arm64.tar.gz",
-      "sha256": "0f0c60a61f7d3178be41d670c595f83bb897d69f1b34c97a6bc306e271a0874d"
+      "sha256": "0f0c60a61f7d3178be41d670c595f83bb897d69f1b34c97a6bc306e271a0874d",
+      "mirrors": [
+        "https://domour.space/plugins/packages/rw.qtopie.tools.chrome-bridge/0.2.1/domour-chrome-bridge_0.2.1_darwin-arm64.tar.gz"
+      ]
     },
     "linux/amd64": {
       "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0-beta/domour-chrome-bridge_0.2.1_linux-amd64.tar.gz",
-      "sha256": "cfaf370b8785b927eb78daf8ac6c3f598bc6cf5497dc61b21bbf2fc5eab3143b"
+      "sha256": "cfaf370b8785b927eb78daf8ac6c3f598bc6cf5497dc61b21bbf2fc5eab3143b",
+      "mirrors": [
+        "https://domour.space/plugins/packages/rw.qtopie.tools.chrome-bridge/0.2.1/domour-chrome-bridge_0.2.1_linux-amd64.tar.gz"
+      ]
     },
     "linux/arm64": {
       "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0-beta/domour-chrome-bridge_0.2.1_linux-arm64.tar.gz",
-      "sha256": "6085e5071e0d1236dc52947afc642efa2096611dfb70f1cc99efca67452942c0"
+      "sha256": "6085e5071e0d1236dc52947afc642efa2096611dfb70f1cc99efca67452942c0",
+      "mirrors": [
+        "https://domour.space/plugins/packages/rw.qtopie.tools.chrome-bridge/0.2.1/domour-chrome-bridge_0.2.1_linux-arm64.tar.gz"
+      ]
     },
     "linux/riscv64": {
       "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0-beta/domour-chrome-bridge_0.2.1_linux-riscv64.tar.gz",
-      "sha256": "a8d875405296145d820e958f01ad59d1cd3392aa19041c65eeaab7ebdfa13f9f"
+      "sha256": "a8d875405296145d820e958f01ad59d1cd3392aa19041c65eeaab7ebdfa13f9f",
+      "mirrors": [
+        "https://domour.space/plugins/packages/rw.qtopie.tools.chrome-bridge/0.2.1/domour-chrome-bridge_0.2.1_linux-riscv64.tar.gz"
+      ]
     },
     "windows/amd64": {
       "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0-beta/domour-chrome-bridge_0.2.1_windows-amd64.zip",
-      "sha256": "cb6e71a3552eb793f65db15024ae1a011577ec0ac06ca34683e313a556f99fba"
+      "sha256": "cb6e71a3552eb793f65db15024ae1a011577ec0ac06ca34683e313a556f99fba",
+      "mirrors": [
+        "https://domour.space/plugins/packages/rw.qtopie.tools.chrome-bridge/0.2.1/domour-chrome-bridge_0.2.1_windows-amd64.zip"
+      ]
     }
   },
   "locales": {

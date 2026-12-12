@@ -57,6 +57,10 @@ def validate_manifest(pkg_dir_name: str, data: dict) -> list[str]:
                 errs.append(f"downloads[{plat!r}].url must start with https://")
             if not SHA256_RE.match(sha):
                 errs.append(f"downloads[{plat!r}].sha256 must be 64 lowercase hex chars")
+            mirrors = dl.get("mirrors")
+            if mirrors is not None:
+                if not isinstance(mirrors, list) or any(not isinstance(m, str) or not m.startswith("https://") for m in mirrors):
+                    errs.append(f"downloads[{plat!r}].mirrors must be a list of https:// URLs")
     return errs
 
 
