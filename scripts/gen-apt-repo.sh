@@ -8,7 +8,7 @@ fi
 
 DEB_DIR="$1"
 OUT_DIR="$2"
-PAGES_URL="${APT_PAGES_URL:-https://qtopie.github.io/domour-copilot}"
+PAGES_URL="${APT_PAGES_URL:-https://domour.space/apt}"
 PKG_NAME="${APT_PACKAGE_NAME:-domour-copilot vproxy-gui}"
 
 rm -rf "$OUT_DIR"
@@ -68,15 +68,17 @@ if [[ -n "${APT_GPG_PRIVATE_KEY:-}" ]]; then
   chmod 700 "$GPG_HOME"
   printf '%s\n' "$APT_GPG_PRIVATE_KEY" | gpg --homedir "$GPG_HOME" --batch --import 2>/dev/null
   KEY_ID="$(gpg --homedir "$GPG_HOME" --list-secret-keys --with-colons | awk -F: '/^sec/{print $5; exit}')"
-  gpg --homedir "$GPG_HOME" --batch --yes --armor --export "$KEY_ID" > key.gpg
+  gpg --homedir "$GPG_HOME" --batch --yes --armor --export "$KEY_ID" > domour.asc
+  gpg --homedir "$GPG_HOME" --batch --yes --export "$KEY_ID" > domour.gpg
+  cp domour.asc key.gpg
   gpg --homedir "$GPG_HOME" --batch --yes --armor --detach-sign -o dists/stable/Release.gpg dists/stable/Release
   gpg --homedir "$GPG_HOME" --batch --yes --clearsign -o dists/stable/InRelease dists/stable/Release
   rm -rf "$GPG_HOME"
 fi
 
-if [[ -f key.gpg ]]; then
-  INSTALL_CMD="curl -fsSL ${PAGES_URL}/key.gpg | sudo gpg --dearmor -o /usr/share/keyrings/domour-copilot.gpg
-echo \"deb [signed-by=/usr/share/keyrings/domour-copilot.gpg] ${PAGES_URL} stable main\" | sudo tee /etc/apt/sources.list.d/domour-copilot.list
+if [[ -f domour.gpg ]]; then
+  INSTALL_CMD="curl -fsSL ${PAGES_URL}/domour.gpg | sudo tee /usr/share/keyrings/domour.gpg >/dev/null
+echo \"deb [signed-by=/usr/share/keyrings/domour.gpg] ${PAGES_URL}/ stable main\" | sudo tee /etc/apt/sources.list.d/domour.list
 sudo apt update && sudo apt install -y ${PKG_NAME}"
 else
   INSTALL_CMD="echo \"deb [trusted=yes] ${PAGES_URL} stable main\" | sudo tee /etc/apt/sources.list.d/domour-copilot.list
