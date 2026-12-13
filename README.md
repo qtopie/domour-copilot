@@ -15,10 +15,8 @@ plugins.json                          # Auto-generated unified plugin catalog
 skills.json                           # Agent skills catalog
 scripts/
   validate_and_build.py               # Schema, SHA-256, and index generator
-  gen-apt-repo.sh                     # Debian/Ubuntu APT PPA generator (ported from vproxy)
 .github/workflows/
   validate-registry.yml               # Automated PR checks & catalog build
-  publish-apt.yml                     # Builds & publishes APT PPA to gh-pages
 ```
 
 ## Contributing a Plugin or Skill
@@ -58,4 +56,4 @@ echo "deb [signed-by=/usr/share/keyrings/domour.gpg] https://domour.space/apt/ s
 sudo apt update && sudo apt install -y domour-copilot vproxy-gui
 ```
 
-> If `APT_GPG_PRIVATE_KEY` is not configured in repository secrets when generating locally, `gen-apt-repo.sh` falls back to `[trusted=yes]`.
+> APT repository indexing and GPG signing are automated via Domour Flow (`domour-apt`).
