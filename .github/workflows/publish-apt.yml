@@ -47,11 +47,23 @@ jobs:
             done)
           fi
           if [ -z "$TAG" ]; then
-            echo "No release with .deb assets found; skipping APT PPA generation."
-            exit 0
+            echo "No release with .deb assets found in ${{ github.repository }}."
+          else
+            echo "Using ${{ github.repository }} release tag: $TAG"
+            gh release download "$TAG" --repo "${{ github.repository }}" --pattern "*.deb" --dir deb-in
           fi
-          echo "Using release tag: $TAG"
-          gh release download "$TAG" --repo "${{ github.repository }}" --pattern "*.deb" --dir deb-in
+
+          # Also aggregate latest .deb assets from qtopie/vproxy (vproxy & vproxy-gui)
+          VPROXY_TAG=$(gh release list --repo "qtopie/vproxy" --limit 10 --json tagName -q '.[].tagName' | while read -r t; do
+            if gh release view "$t" --repo "qtopie/vproxy" --json assets -q '.assets[].name' | grep -q '\.deb$'; then
+              echo "$t"
+              break
+            fi
+          done)
+          if [ -n "$VPROXY_TAG" ]; then
+            echo "Aggregating qtopie/vproxy release tag: $VPROXY_TAG"
+            gh release download "$VPROXY_TAG" --repo "qtopie/vproxy" --pattern "*.deb" --dir deb-in --clobber
+          fi
 
       - name: Generate APT Repository
         if: hashFiles('deb-in/*.deb') != ''

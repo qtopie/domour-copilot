@@ -43,12 +43,12 @@ scripts/
 
 ## APT PPA (Ubuntu / Debian)
 
-When `gh-pages` is published by `.github/workflows/publish-apt.yml` (ported from `qtopie/vproxy`), users can install `domour-copilot` via:
+When `gh-pages` is published by `.github/workflows/publish-apt.yml` (aggregating `domour-copilot` and `qtopie/vproxy`), users can install `domour-copilot` and `vproxy` / `vproxy-gui` via:
 
 ```bash
 curl -fsSL https://qtopie.github.io/domour-copilot/key.gpg | sudo gpg --dearmor -o /usr/share/keyrings/domour-copilot.gpg
 echo "deb [signed-by=/usr/share/keyrings/domour-copilot.gpg] https://qtopie.github.io/domour-copilot stable main" | sudo tee /etc/apt/sources.list.d/domour-copilot.list
-sudo apt update && sudo apt install -y domour-copilot
+sudo apt update && sudo apt install -y domour-copilot vproxy-gui
 ```
 
 > If `APT_GPG_PRIVATE_KEY` is not configured in repository secrets, `gen-apt-repo.sh` automatically falls back to `[trusted=yes]` instructions on `https://qtopie.github.io/domour-copilot`.

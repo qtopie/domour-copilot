@@ -9,7 +9,7 @@ fi
 DEB_DIR="$1"
 OUT_DIR="$2"
 PAGES_URL="${APT_PAGES_URL:-https://qtopie.github.io/domour-copilot}"
-PKG_NAME="${APT_PACKAGE_NAME:-domour-copilot}"
+PKG_NAME="${APT_PACKAGE_NAME:-domour-copilot vproxy-gui}"
 
 rm -rf "$OUT_DIR"
 mkdir -p "${OUT_DIR}/pool/main"
@@ -56,7 +56,7 @@ done
   echo "Codename: stable"
   echo "Architectures: ${ARCHES[*]}"
   echo "Components: main"
-  echo "Description: APT repository for Domour Copilot (domour-copilot)"
+  echo "Description: Unified APT repository for Domour Copilot (domour-copilot) and vproxy / vproxy-gui"
   echo "Date: $(LC_ALL=C date -Ru)"
   if command -v apt-ftparchive >/dev/null 2>&1; then
     apt-ftparchive release dists/stable | grep -E '^(MD5Sum|SHA1|SHA256):|^ [0-9a-f]' || true
@@ -89,7 +89,7 @@ cat > index.html <<EOF
 <head><meta charset="utf-8"><title>Domour Copilot APT Repository</title></head>
 <body style="font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;">
   <h1>Domour Copilot APT Repository</h1>
-  <p>Install <code>${PKG_NAME}</code> on Ubuntu / Debian:</p>
+  <p>Install <code>domour-copilot</code>, <code>vproxy</code>, and <code>vproxy-gui</code> on Ubuntu / Debian:</p>
   <pre style="background:#f4f4f4;padding:16px;border-radius:6px;overflow-x:auto;">${INSTALL_CMD}</pre>
 </body>
 </html>
