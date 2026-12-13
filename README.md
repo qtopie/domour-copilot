@@ -15,8 +15,10 @@ plugins.json                          # Auto-generated unified plugin catalog
 skills.json                           # Agent skills catalog
 scripts/
   validate_and_build.py               # Schema, SHA-256, and index generator
+  gen-apt-repo.sh                     # Debian/Ubuntu APT PPA generator (ported from vproxy)
 .github/workflows/
   validate-registry.yml               # Automated PR checks & catalog build
+  publish-apt.yml                     # Builds & publishes APT PPA to gh-pages
 ```
 
 ## Contributing a Plugin or Skill
@@ -38,3 +40,15 @@ scripts/
 
 - **Plugins Index (jsDelivr CDN):** `https://cdn.jsdelivr.net/gh/qtopie/domour-copilot@registry/plugins.json`
 - **Skills Index (jsDelivr CDN):** `https://cdn.jsdelivr.net/gh/qtopie/domour-copilot@registry/skills.json`
+
+## APT PPA (Ubuntu / Debian)
+
+When `gh-pages` is published by `.github/workflows/publish-apt.yml` (ported from `qtopie/vproxy`), users can install `domour-copilot` via:
+
+```bash
+curl -fsSL https://qtopie.github.io/domour-copilot/key.gpg | sudo gpg --dearmor -o /usr/share/keyrings/domour-copilot.gpg
+echo "deb [signed-by=/usr/share/keyrings/domour-copilot.gpg] https://qtopie.github.io/domour-copilot stable main" | sudo tee /etc/apt/sources.list.d/domour-copilot.list
+sudo apt update && sudo apt install -y domour-copilot
+```
+
+> If `APT_GPG_PRIVATE_KEY` is not configured in repository secrets, `gen-apt-repo.sh` automatically falls back to `[trusted=yes]` instructions on `https://qtopie.github.io/domour-copilot`.

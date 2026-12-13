@@ -1,0 +1,72 @@
+name: Publish APT PPA
+
+on:
+  release:
+    types: [published]
+  push:
+    branches: [registry]
+    paths:
+      - 'scripts/gen-apt-repo.sh'
+      - '.github/workflows/publish-apt.yml'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag containing .deb assets (leave empty to use latest release with .deb)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  publish-apt:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Registry
+        uses: actions/checkout@v4
+
+      - name: Install APT Packaging Tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y dpkg-dev apt-utils
+
+      - name: Download .deb Assets from GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_TAG: ${{ github.event.inputs.tag }}
+          EVENT_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          mkdir -p deb-in
+          TAG="${EVENT_TAG:-$INPUT_TAG}"
+          if [ -z "$TAG" ]; then
+            TAG=$(gh release list --repo "${{ github.repository }}" --limit 20 --json tagName -q '.[].tagName' | while read -r t; do
+              if gh release view "$t" --repo "${{ github.repository }}" --json assets -q '.assets[].name' | grep -q '\.deb$'; then
+                echo "$t"
+                break
+              fi
+            done)
+          fi
+          if [ -z "$TAG" ]; then
+            echo "No release with .deb assets found; skipping APT PPA generation."
+            exit 0
+          fi
+          echo "Using release tag: $TAG"
+          gh release download "$TAG" --repo "${{ github.repository }}" --pattern "*.deb" --dir deb-in
+
+      - name: Generate APT Repository
+        if: hashFiles('deb-in/*.deb') != ''
+        env:
+          APT_GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
+        run: |
+          chmod +x scripts/gen-apt-repo.sh
+          ./scripts/gen-apt-repo.sh deb-in apt-site
+
+      - name: Publish APT Repository to gh-pages
+        if: hashFiles('apt-site/dists/stable/Release') != ''
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./apt-site
+          publish_branch: gh-pages
+          user_name: github-actions[bot]
+          user_email: github-actions[bot]@users.noreply.github.com
