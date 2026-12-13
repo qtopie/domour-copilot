@@ -43,35 +43,35 @@
   "downloads": {
     "darwin/arm64": {
       "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0-beta/stellar-smart-iot_0.1.1_darwin-arm64.tar.gz",
-      "sha256": "41a9443e681080d6dc60784d0e50d26101df00c5859a56ce6390bfa88f0d1de7",
+      "sha256": "22e64f7e4e838651c5d95abfcd005974be85c7eec5dbe286bff9e2b12605ad6b",
       "mirrors": [
         "https://domour.space/plugins/packages/rw.qtopie.cosmos.iot/0.1.1/stellar-smart-iot_0.1.1_darwin-arm64.tar.gz"
       ]
     },
     "linux/amd64": {
       "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0-beta/stellar-smart-iot_0.1.1_linux-amd64.tar.gz",
-      "sha256": "9ae2dc7c717c2b6bfe5b2e57297beb9fd5391e2827c8f15d138f608cfef836f9",
+      "sha256": "8b40a41ef3766c3646747809d13494165de6a5d0c97e0b1db9b80a31495638b5",
       "mirrors": [
         "https://domour.space/plugins/packages/rw.qtopie.cosmos.iot/0.1.1/stellar-smart-iot_0.1.1_linux-amd64.tar.gz"
       ]
     },
     "linux/arm64": {
       "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0-beta/stellar-smart-iot_0.1.1_linux-arm64.tar.gz",
-      "sha256": "ec9e35a2e76192b388f5f45870cfdad64f7c7febd011522004074f423ed9d519",
+      "sha256": "93a8177b13d9f08f897ae2d3fbe35262c15b959f8f98f816b30c158d504ff03f",
       "mirrors": [
         "https://domour.space/plugins/packages/rw.qtopie.cosmos.iot/0.1.1/stellar-smart-iot_0.1.1_linux-arm64.tar.gz"
       ]
     },
     "linux/riscv64": {
       "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0-beta/stellar-smart-iot_0.1.1_linux-riscv64.tar.gz",
-      "sha256": "b78052ea1367609b3a45e69de1a8c130842c76bca1b3891131a2cb063500f693",
+      "sha256": "e4de321f2dbd2c32535b92a5d989a4ff465d8226b3b957c1c8e217347a191f73",
       "mirrors": [
         "https://domour.space/plugins/packages/rw.qtopie.cosmos.iot/0.1.1/stellar-smart-iot_0.1.1_linux-riscv64.tar.gz"
       ]
     },
     "windows/amd64": {
       "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0-beta/stellar-smart-iot_0.1.1_windows-amd64.zip",
-      "sha256": "b5105c68a541ba0776dc6bf32a783ed1be5e5721d06af2773e6feecff58ada6b",
+      "sha256": "75494dea6e147cb2438f5800b181dd4cd869e269f16721a6c117185c922813fc",
       "mirrors": [
         "https://domour.space/plugins/packages/rw.qtopie.cosmos.iot/0.1.1/stellar-smart-iot_0.1.1_windows-amd64.zip"
       ]
