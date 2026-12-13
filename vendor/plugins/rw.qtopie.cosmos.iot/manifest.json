@@ -39,39 +39,39 @@
       "entrypoint": "index.html?widget=card"
     }
   ],
-  "manifest_url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0-beta/rw.qtopie.cosmos.iot/manifest.json",
+  "manifest_url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0/rw.qtopie.cosmos.iot/manifest.json",
   "downloads": {
     "darwin/arm64": {
-      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0-beta/stellar-smart-iot_0.1.1_darwin-arm64.tar.gz",
-      "sha256": "22e64f7e4e838651c5d95abfcd005974be85c7eec5dbe286bff9e2b12605ad6b",
+      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0/stellar-smart-iot_0.1.1_darwin-arm64.tar.gz",
+      "sha256": "d981a258659fcc3c0f9cd604d738506b9273c9efd8f93c4bd3099535f04128ca",
       "mirrors": [
         "https://domour.space/plugins/packages/rw.qtopie.cosmos.iot/0.1.1/stellar-smart-iot_0.1.1_darwin-arm64.tar.gz"
       ]
     },
     "linux/amd64": {
-      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0-beta/stellar-smart-iot_0.1.1_linux-amd64.tar.gz",
-      "sha256": "8b40a41ef3766c3646747809d13494165de6a5d0c97e0b1db9b80a31495638b5",
+      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0/stellar-smart-iot_0.1.1_linux-amd64.tar.gz",
+      "sha256": "7280934cac9fde983e07cca96d9347ad7a97b7321a7c12e6239ac665cbce413a",
       "mirrors": [
         "https://domour.space/plugins/packages/rw.qtopie.cosmos.iot/0.1.1/stellar-smart-iot_0.1.1_linux-amd64.tar.gz"
       ]
     },
     "linux/arm64": {
-      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0-beta/stellar-smart-iot_0.1.1_linux-arm64.tar.gz",
-      "sha256": "93a8177b13d9f08f897ae2d3fbe35262c15b959f8f98f816b30c158d504ff03f",
+      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0/stellar-smart-iot_0.1.1_linux-arm64.tar.gz",
+      "sha256": "777eec9ffb88f5436cefb20a2698ec5b04211733d9c36fa72eafa9c6bb2b6b3a",
       "mirrors": [
         "https://domour.space/plugins/packages/rw.qtopie.cosmos.iot/0.1.1/stellar-smart-iot_0.1.1_linux-arm64.tar.gz"
       ]
     },
     "linux/riscv64": {
-      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0-beta/stellar-smart-iot_0.1.1_linux-riscv64.tar.gz",
-      "sha256": "e4de321f2dbd2c32535b92a5d989a4ff465d8226b3b957c1c8e217347a191f73",
+      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0/stellar-smart-iot_0.1.1_linux-riscv64.tar.gz",
+      "sha256": "eff0756abb18fc419189e7e58f3c9bd7a930259e68789ff0e0b3a43db5542965",
       "mirrors": [
         "https://domour.space/plugins/packages/rw.qtopie.cosmos.iot/0.1.1/stellar-smart-iot_0.1.1_linux-riscv64.tar.gz"
       ]
     },
     "windows/amd64": {
-      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0-beta/stellar-smart-iot_0.1.1_windows-amd64.zip",
-      "sha256": "75494dea6e147cb2438f5800b181dd4cd869e269f16721a6c117185c922813fc",
+      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0/stellar-smart-iot_0.1.1_windows-amd64.zip",
+      "sha256": "bb9e2d6bb5d83becc019d2bdff8a606117179ce81310fdba784818f8cee23bd7",
       "mirrors": [
         "https://domour.space/plugins/packages/rw.qtopie.cosmos.iot/0.1.1/stellar-smart-iot_0.1.1_windows-amd64.zip"
       ]

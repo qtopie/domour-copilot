@@ -37,39 +37,39 @@
       "entrypoint": "index.html?widget=card"
     }
   ],
-  "manifest_url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0-beta/rw.qtopie.cosmos.pomodoro/manifest.json",
+  "manifest_url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0/rw.qtopie.cosmos.pomodoro/manifest.json",
   "downloads": {
     "darwin/arm64": {
-      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0-beta/pomodoro-timer_0.1.1_darwin-arm64.tar.gz",
-      "sha256": "8bc166f69e973d575e950e3da670f9adc88bcd69c14bad04fbfbd5c733ab7183",
+      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0/pomodoro-timer_0.1.1_darwin-arm64.tar.gz",
+      "sha256": "080b9a79c38f227adc474a3215229cf6f0abba14b16f131b816145bdcec2997e",
       "mirrors": [
         "https://domour.space/plugins/packages/rw.qtopie.cosmos.pomodoro/0.1.1/pomodoro-timer_0.1.1_darwin-arm64.tar.gz"
       ]
     },
     "linux/amd64": {
-      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0-beta/pomodoro-timer_0.1.1_linux-amd64.tar.gz",
-      "sha256": "29f2b3ab3ba4beb349645fb751972460ba2487472e13ffe62b052c25f7883d23",
+      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0/pomodoro-timer_0.1.1_linux-amd64.tar.gz",
+      "sha256": "a05dfa5ec2908160a2fb7da3161f1fc423bfd73287114dfb9384a24398ab11c2",
       "mirrors": [
         "https://domour.space/plugins/packages/rw.qtopie.cosmos.pomodoro/0.1.1/pomodoro-timer_0.1.1_linux-amd64.tar.gz"
       ]
     },
     "linux/arm64": {
-      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0-beta/pomodoro-timer_0.1.1_linux-arm64.tar.gz",
-      "sha256": "90fcf21f70e66f439c9b5f9bd876dee2f43059270f1611f5d304e70e398463e6",
+      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0/pomodoro-timer_0.1.1_linux-arm64.tar.gz",
+      "sha256": "e31e12f81e43736528171aa34de92e9122cfc282e0a2c8cb93114278fec39095",
       "mirrors": [
         "https://domour.space/plugins/packages/rw.qtopie.cosmos.pomodoro/0.1.1/pomodoro-timer_0.1.1_linux-arm64.tar.gz"
       ]
     },
     "linux/riscv64": {
-      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0-beta/pomodoro-timer_0.1.1_linux-riscv64.tar.gz",
-      "sha256": "54d2ea701ae29a109897810081d65902b8d034fc11939186d66b8a1cfa9bcefb",
+      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0/pomodoro-timer_0.1.1_linux-riscv64.tar.gz",
+      "sha256": "9e7e179bf575fc9f19da72f356668db1d26e0acfd2c6228448f3714b21978052",
       "mirrors": [
         "https://domour.space/plugins/packages/rw.qtopie.cosmos.pomodoro/0.1.1/pomodoro-timer_0.1.1_linux-riscv64.tar.gz"
       ]
     },
     "windows/amd64": {
-      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0-beta/pomodoro-timer_0.1.1_windows-amd64.zip",
-      "sha256": "6e3bf2ba0fdd9d2e5742e964b6b1151d6a28772f2cb09c5e881c07712846efda",
+      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0/pomodoro-timer_0.1.1_windows-amd64.zip",
+      "sha256": "9431ddda4811201cc8bf9083e7f8438a23e5a4efb221c49eba56e5f9598d8a2f",
       "mirrors": [
         "https://domour.space/plugins/packages/rw.qtopie.cosmos.pomodoro/0.1.1/pomodoro-timer_0.1.1_windows-amd64.zip"
       ]
