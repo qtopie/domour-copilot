@@ -32,13 +32,41 @@
       "entrypoint": "index.html"
     }
   ],
-  "manifest_url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0/rw.qtopie.android-connector/manifest.json",
+  "manifest_url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.2/rw.qtopie.android-connector/manifest.json",
   "downloads": {
-    "all": {
-      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0/android-connector_0.1.1_all_bundle.tar.gz",
-      "sha256": "54098231f5c0001934df17404997d949b21891ec266624395a3851510c55eb87",
+    "darwin/arm64": {
+      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.2/android-connector_0.1.1_darwin-arm64.tar.gz",
+      "sha256": "94b5fd53320d762b3e112ec9bbfa99374c0bc6aa162cc98069e6d8361af7b105",
       "mirrors": [
-        "https://domour.space/plugins/packages/rw.qtopie.android-connector/0.1.1/android-connector_0.1.1_all_bundle.tar.gz"
+        "https://domour.space/plugins/packages/rw.qtopie.android-connector/0.1.1/android-connector_0.1.1_darwin-arm64.tar.gz"
+      ]
+    },
+    "linux/amd64": {
+      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.2/android-connector_0.1.1_linux-amd64.tar.gz",
+      "sha256": "3cb9fa90b8d3ff34bd2d9efb794d768ccb9fff3ed6342389c51277e1396311b6",
+      "mirrors": [
+        "https://domour.space/plugins/packages/rw.qtopie.android-connector/0.1.1/android-connector_0.1.1_linux-amd64.tar.gz"
+      ]
+    },
+    "linux/arm64": {
+      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.2/android-connector_0.1.1_linux-arm64.tar.gz",
+      "sha256": "ab1ff33c54729bc0d79bec0c05f5619e9675908ac199cc51356d575836a3e2a6",
+      "mirrors": [
+        "https://domour.space/plugins/packages/rw.qtopie.android-connector/0.1.1/android-connector_0.1.1_linux-arm64.tar.gz"
+      ]
+    },
+    "linux/riscv64": {
+      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.2/android-connector_0.1.1_linux-riscv64.tar.gz",
+      "sha256": "8050f64255505b40abc2cb631658caf9df4d17c38c068823e57d5b1932095181",
+      "mirrors": [
+        "https://domour.space/plugins/packages/rw.qtopie.android-connector/0.1.1/android-connector_0.1.1_linux-riscv64.tar.gz"
+      ]
+    },
+    "windows/amd64": {
+      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.2/android-connector_0.1.1_windows-amd64.zip",
+      "sha256": "b0ade469e11ad88d4027788d9a01434758fde12e82f5de9cbea16c38f7ade9c4",
+      "mirrors": [
+        "https://domour.space/plugins/packages/rw.qtopie.android-connector/0.1.1/android-connector_0.1.1_windows-amd64.zip"
       ]
     }
   },

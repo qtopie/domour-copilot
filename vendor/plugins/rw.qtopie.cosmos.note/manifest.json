@@ -38,39 +38,39 @@
       "entrypoint": "index.html?widget=card"
     }
   ],
-  "manifest_url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0/rw.qtopie.cosmos.note/manifest.json",
+  "manifest_url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.2/rw.qtopie.cosmos.note/manifest.json",
   "downloads": {
     "darwin/arm64": {
-      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0/domournote-project-management_1.0.1_darwin-arm64.tar.gz",
-      "sha256": "b98aa5c5e23076c45df0dd713f7488fb9a7c3431ca9290d1c4fcb211d3912b12",
+      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.2/domournote-project-management_1.0.1_darwin-arm64.tar.gz",
+      "sha256": "520bc2ee0dc0ee4c0a7968f97f9f2ab4f745324c52113cff1263ecb2b8a4307d",
       "mirrors": [
         "https://domour.space/plugins/packages/rw.qtopie.cosmos.note/1.0.1/domournote-project-management_1.0.1_darwin-arm64.tar.gz"
       ]
     },
     "linux/amd64": {
-      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0/domournote-project-management_1.0.1_linux-amd64.tar.gz",
-      "sha256": "fdd9f3aaa30a96e80889c679a309355bcf367e0b03e07bf7009332561afc7c7c",
+      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.2/domournote-project-management_1.0.1_linux-amd64.tar.gz",
+      "sha256": "cd5cfc3d16251d179412653ed3f41ff6c9b5c7cf8819993ad006c0896c9833b0",
       "mirrors": [
         "https://domour.space/plugins/packages/rw.qtopie.cosmos.note/1.0.1/domournote-project-management_1.0.1_linux-amd64.tar.gz"
       ]
     },
     "linux/arm64": {
-      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0/domournote-project-management_1.0.1_linux-arm64.tar.gz",
-      "sha256": "1922eede11564b2b80da56a830c4a3ecbc7e1a5be31f6291fe0304a8134c485b",
+      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.2/domournote-project-management_1.0.1_linux-arm64.tar.gz",
+      "sha256": "bf1809ae0f456115ddb01eae1da7835c375ce6b89e5aaa8e585aae5a70d06b26",
       "mirrors": [
         "https://domour.space/plugins/packages/rw.qtopie.cosmos.note/1.0.1/domournote-project-management_1.0.1_linux-arm64.tar.gz"
       ]
     },
     "linux/riscv64": {
-      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0/domournote-project-management_1.0.1_linux-riscv64.tar.gz",
-      "sha256": "09a137bbde1941eac2f760032f58cf302960a5b8d22bf9fe5de5c80b2785e3d6",
+      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.2/domournote-project-management_1.0.1_linux-riscv64.tar.gz",
+      "sha256": "fde5de2357cea1875a548f29528905d1dfb72401a4a19d4d18c151b42b236930",
       "mirrors": [
         "https://domour.space/plugins/packages/rw.qtopie.cosmos.note/1.0.1/domournote-project-management_1.0.1_linux-riscv64.tar.gz"
       ]
     },
     "windows/amd64": {
-      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0/domournote-project-management_1.0.1_windows-amd64.zip",
-      "sha256": "d69cb32dc55b5c19ec545be0bc4ef7f9c620db0dfa4a57791e1fef4d16ed59e7",
+      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.2/domournote-project-management_1.0.1_windows-amd64.zip",
+      "sha256": "397280de042d297811abd04a7d14dc730442c19d9ff2563d34ff4ef46cc3078b",
       "mirrors": [
         "https://domour.space/plugins/packages/rw.qtopie.cosmos.note/1.0.1/domournote-project-management_1.0.1_windows-amd64.zip"
       ]

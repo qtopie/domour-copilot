@@ -38,39 +38,39 @@
       "entrypoint": "index.html?view=widget&widget_id=card"
     }
   ],
-  "manifest_url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0/rw.qtopie.cosmos.global-insight/manifest.json",
+  "manifest_url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.2/rw.qtopie.cosmos.global-insight/manifest.json",
   "downloads": {
     "darwin/arm64": {
-      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0/global-insight_0.1.1_darwin-arm64.tar.gz",
-      "sha256": "d358929f0b0315e21da1dc7bfeb4539d1fee0b13698f0721a1b7b8c27abc0c72",
+      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.2/global-insight_0.1.1_darwin-arm64.tar.gz",
+      "sha256": "f7a096b356726cf482f1aa1964e4e62046e1156bfca4836c292307aa901cd9f6",
       "mirrors": [
         "https://domour.space/plugins/packages/rw.qtopie.cosmos.global-insight/0.1.1/global-insight_0.1.1_darwin-arm64.tar.gz"
       ]
     },
     "linux/amd64": {
-      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0/global-insight_0.1.1_linux-amd64.tar.gz",
-      "sha256": "3743471106732ae9d207cde1bfe3373ccce13deb9855281b103a15e2f8e3c60e",
+      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.2/global-insight_0.1.1_linux-amd64.tar.gz",
+      "sha256": "4f49d13f6ff4c5f0344c6e698e667d43ae96b16e582e98be816848b60fc94760",
       "mirrors": [
         "https://domour.space/plugins/packages/rw.qtopie.cosmos.global-insight/0.1.1/global-insight_0.1.1_linux-amd64.tar.gz"
       ]
     },
     "linux/arm64": {
-      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0/global-insight_0.1.1_linux-arm64.tar.gz",
-      "sha256": "b05b1fd80349b0e23512a296cdf6c242c4acf62e1fca342364045557d06b1c48",
+      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.2/global-insight_0.1.1_linux-arm64.tar.gz",
+      "sha256": "f689440e9667e9d9b31221461863212cdb7771a4805ef00c8a57a1e0ae8e282c",
       "mirrors": [
         "https://domour.space/plugins/packages/rw.qtopie.cosmos.global-insight/0.1.1/global-insight_0.1.1_linux-arm64.tar.gz"
       ]
     },
     "linux/riscv64": {
-      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0/global-insight_0.1.1_linux-riscv64.tar.gz",
-      "sha256": "7c98ecd90f9ad175f30cc49ce16ed0f15cda9bf7884e788dfe3193bfc654bd4b",
+      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.2/global-insight_0.1.1_linux-riscv64.tar.gz",
+      "sha256": "5f1ab2e6121b7717e76279c486f4bb389efa7aa459dc2476ab9aa66bc44c74d6",
       "mirrors": [
         "https://domour.space/plugins/packages/rw.qtopie.cosmos.global-insight/0.1.1/global-insight_0.1.1_linux-riscv64.tar.gz"
       ]
     },
     "windows/amd64": {
-      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0/global-insight_0.1.1_windows-amd64.zip",
-      "sha256": "79cf24b236e95d98616b659253858bbbb10c2c425b1435293c0cae8fd65a014b",
+      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.2/global-insight_0.1.1_windows-amd64.zip",
+      "sha256": "db265050dfae856cdb4e323e015473d37aeda197936800ec422d03cb7c21cdfc",
       "mirrors": [
         "https://domour.space/plugins/packages/rw.qtopie.cosmos.global-insight/0.1.1/global-insight_0.1.1_windows-amd64.zip"
       ]

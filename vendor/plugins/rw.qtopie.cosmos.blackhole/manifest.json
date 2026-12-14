@@ -14,32 +14,32 @@
     "duos",
     "cosmos-assistant"
   ],
-  "manifest_url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0/rw.qtopie.cosmos.blackhole/manifest.json",
+  "manifest_url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.2/rw.qtopie.cosmos.blackhole/manifest.json",
   "downloads": {
     "darwin/arm64": {
-      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0/blackhole-nas_1.0.0_darwin-arm64.tar.gz",
-      "sha256": "5eccdbed62ea19584b56ae4d257d78784d1c440dba32ae78b2284e796f94e3d2",
+      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.2/blackhole-nas_1.0.0_darwin-arm64.tar.gz",
+      "sha256": "4e02df2f45d47138746f2121aa14b5c2a26f61a33b5fa92ddf551c0c88713910",
       "mirrors": [
         "https://domour.space/plugins/packages/rw.qtopie.cosmos.blackhole/1.0.0/blackhole-nas_1.0.0_darwin-arm64.tar.gz"
       ]
     },
     "linux/amd64": {
-      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0/blackhole-nas_1.0.0_linux-amd64.tar.gz",
-      "sha256": "fec378f15becc29497cd9b3c728e4063f7d3936d60913ce319fc080cadfdc131",
+      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.2/blackhole-nas_1.0.0_linux-amd64.tar.gz",
+      "sha256": "33bad38a16fce4a824bfe23bb299fae8a572de7f2633d9f2a94eb75de85d1d85",
       "mirrors": [
         "https://domour.space/plugins/packages/rw.qtopie.cosmos.blackhole/1.0.0/blackhole-nas_1.0.0_linux-amd64.tar.gz"
       ]
     },
     "linux/arm64": {
-      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0/blackhole-nas_1.0.0_linux-arm64.tar.gz",
-      "sha256": "8e232838e8960649ea8d3c2a37209e5ffc63e0217548ff266b195822fe505015",
+      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.2/blackhole-nas_1.0.0_linux-arm64.tar.gz",
+      "sha256": "a1c179833d2808048876d905345788296248c495fd621218ffab800e8cb39384",
       "mirrors": [
         "https://domour.space/plugins/packages/rw.qtopie.cosmos.blackhole/1.0.0/blackhole-nas_1.0.0_linux-arm64.tar.gz"
       ]
     },
     "linux/riscv64": {
-      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.0/blackhole-nas_1.0.0_linux-riscv64.tar.gz",
-      "sha256": "fd17846fa046ce5446748028cf29c8bad8b5f06f7be86973e4990c53cdab3c54",
+      "url": "https://github.com/qtopie/domour-copilot/releases/download/v0.8.2/blackhole-nas_1.0.0_linux-riscv64.tar.gz",
+      "sha256": "a55834300f46719f1fb32b8f40c9c8b33f62538775f0355afbc2bd18d6140b5f",
       "mirrors": [
         "https://domour.space/plugins/packages/rw.qtopie.cosmos.blackhole/1.0.0/blackhole-nas_1.0.0_linux-riscv64.tar.gz"
       ]
