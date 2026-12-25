@@ -23,7 +23,6 @@ import {
 } from '@fluentui/react-components';
 import {
   Apple,
-  Box,
   Check,
   Copy,
   Download,
@@ -537,7 +536,7 @@ const HomeLanding: React.FC = () => {
     <div className={styles.container}>
       <header className={styles.header}>
         <div className={styles.logo}>
-          <Box size={24} />
+          <img src="/logo.png" alt="Domour Copilot" style={{ width: 28, height: 28, borderRadius: 6, objectFit: 'contain' }} />
           <span>{t('title')}</span>
         </div>
         
@@ -575,7 +574,7 @@ const HomeLanding: React.FC = () => {
               />
             }
           >
-            <Box size={24} color={tokens.colorNeutralForeground1} />
+            <img src="/logo.png" alt="Domour Copilot" style={{ width: 24, height: 24, borderRadius: 6, objectFit: 'contain' }} />
           </DrawerHeaderTitle>
         </DrawerHeader>
         <DrawerBody className={styles.drawerBody}>

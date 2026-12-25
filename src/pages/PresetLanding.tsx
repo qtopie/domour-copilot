@@ -17,7 +17,6 @@ import {
 import {
   Apple,
   ArrowLeft,
-  Box,
   Check,
   ChevronDown,
   ChevronUp,
@@ -649,7 +648,7 @@ export const PresetLanding: React.FC<PresetLandingProps> = ({ slug }) => {
     <div className={styles.container}>
       <header className={styles.header}>
         <a href="/" className={styles.logoLink}>
-          <Box size={24} />
+          <img src="/logo.png" alt="Domour Copilot" style={{ width: 28, height: 28, borderRadius: 6, objectFit: 'contain' }} />
           <span>{t('title')}</span>
         </a>
         <Button icon={<Globe size={16} />} appearance="subtle" onClick={toggleLanguage}>
