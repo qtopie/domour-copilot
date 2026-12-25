@@ -36,6 +36,7 @@ import {
   X,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import logoImg from './assets/logo.png';
 import { PresetLanding } from './pages/PresetLanding';
 import { PluginPickerGrid } from './components/PluginPickerGrid';
 import {
@@ -536,7 +537,7 @@ const HomeLanding: React.FC = () => {
     <div className={styles.container}>
       <header className={styles.header}>
         <div className={styles.logo}>
-          <img src="/logo.png" alt="Domour Copilot" style={{ height: 42, width: 'auto', objectFit: 'contain', display: 'block' }} />
+          <img src={logoImg} alt="Domour Copilot" style={{ height: 48, width: 'auto', objectFit: 'contain', display: 'block' }} />
         </div>
         
         <div className={styles.desktopNav}>
@@ -573,7 +574,7 @@ const HomeLanding: React.FC = () => {
               />
             }
           >
-            <img src="/logo.png" alt="Domour Copilot" style={{ height: 34, width: 'auto', objectFit: 'contain', display: 'block' }} />
+            <img src={logoImg} alt="Domour Copilot" style={{ height: 40, width: 'auto', objectFit: 'contain', display: 'block' }} />
           </DrawerHeaderTitle>
         </DrawerHeader>
         <DrawerBody className={styles.drawerBody}>

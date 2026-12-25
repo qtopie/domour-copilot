@@ -32,6 +32,7 @@ import {
   Terminal,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import logoImg from '../assets/logo.png';
 import { PluginPickerGrid } from '../components/PluginPickerGrid';
 import {
   buildBundleDownloadUrl,
@@ -648,7 +649,7 @@ export const PresetLanding: React.FC<PresetLandingProps> = ({ slug }) => {
     <div className={styles.container}>
       <header className={styles.header}>
         <a href="/" className={styles.logoLink}>
-          <img src="/logo.png" alt="Domour Copilot" style={{ height: 42, width: 'auto', objectFit: 'contain', display: 'block' }} />
+          <img src={logoImg} alt="Domour Copilot" style={{ height: 48, width: 'auto', objectFit: 'contain', display: 'block' }} />
         </a>
         <Button icon={<Globe size={16} />} appearance="subtle" onClick={toggleLanguage}>
           {i18n.language === 'zh' ? 'English' : '中文'}
