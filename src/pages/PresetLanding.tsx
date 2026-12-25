@@ -648,8 +648,7 @@ export const PresetLanding: React.FC<PresetLandingProps> = ({ slug }) => {
     <div className={styles.container}>
       <header className={styles.header}>
         <a href="/" className={styles.logoLink}>
-          <img src="/logo.png" alt="Domour Copilot" style={{ width: 28, height: 28, borderRadius: 6, objectFit: 'contain' }} />
-          <span>{t('title')}</span>
+          <img src="/logo.png" alt="Domour Copilot" style={{ height: 42, width: 'auto', objectFit: 'contain', display: 'block' }} />
         </a>
         <Button icon={<Globe size={16} />} appearance="subtle" onClick={toggleLanguage}>
           {i18n.language === 'zh' ? 'English' : '中文'}

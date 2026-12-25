@@ -536,8 +536,7 @@ const HomeLanding: React.FC = () => {
     <div className={styles.container}>
       <header className={styles.header}>
         <div className={styles.logo}>
-          <img src="/logo.png" alt="Domour Copilot" style={{ width: 28, height: 28, borderRadius: 6, objectFit: 'contain' }} />
-          <span>{t('title')}</span>
+          <img src="/logo.png" alt="Domour Copilot" style={{ height: 42, width: 'auto', objectFit: 'contain', display: 'block' }} />
         </div>
         
         <div className={styles.desktopNav}>
@@ -574,7 +573,7 @@ const HomeLanding: React.FC = () => {
               />
             }
           >
-            <img src="/logo.png" alt="Domour Copilot" style={{ width: 24, height: 24, borderRadius: 6, objectFit: 'contain' }} />
+            <img src="/logo.png" alt="Domour Copilot" style={{ height: 34, width: 'auto', objectFit: 'contain', display: 'block' }} />
           </DrawerHeaderTitle>
         </DrawerHeader>
         <DrawerBody className={styles.drawerBody}>
