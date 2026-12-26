@@ -70,6 +70,7 @@ tasks:
         rsync -avz --delete \
           -e 'ssh -o ConnectTimeout=15 -o StrictHostKeyChecking=no -o ProxyCommand="nc -X 5 -x {{.SOCKS_PROXY}} %h %p"' \
           --exclude='.DS_Store' \
+          --exclude='apt' \
           --exclude='exampilot' \
           --exclude='releases' \
           --exclude='plugins' \
