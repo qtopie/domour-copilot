@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="dc-grad" x1="67.09" y1="30.91" x2="97.09" y2="60.91" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#16D8EC"/>
+      <stop offset="100%" stop-color="#0A8CE0"/>
+    </linearGradient>
+    <linearGradient id="dc-grad-bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#132033"/>
+      <stop offset="100%" stop-color="#0B1320"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#dc-grad-bg)"/>
+  <path d="M 54.16 49.49 L 37.88 53.85 A 8.16 8.16 0 0 0 32.11 59.62 L 27.30 77.57 A 8.16 8.16 0 0 0 29.42 85.45 L 42.55 98.58 A 8.16 8.16 0 0 0 50.43 100.70 L 68.38 95.89 A 8.16 8.16 0 0 0 74.15 90.12 L 78.51 73.84" stroke="#E8EFF7" stroke-width="6.24" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 93.02 31.25 A 4.48 4.48 0 0 1 96.75 34.98 L 99.40 51.77 A 4.48 4.48 0 0 1 97.01 56.46 L 81.87 64.18 A 4.48 4.48 0 0 1 76.66 63.36 L 64.64 51.34 A 4.48 4.48 0 0 1 63.82 46.13 L 71.54 30.99 A 4.48 4.48 0 0 1 76.23 28.60 Z" fill="url(#dc-grad)"/>
+</svg>

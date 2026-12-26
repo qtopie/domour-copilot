@@ -19,6 +19,7 @@ import {
   ArrowLeft,
   Check,
   ChevronDown,
+  ChevronRight,
   ChevronUp,
   Copy,
   Download,
@@ -32,7 +33,7 @@ import {
   Terminal,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import logoImg from '../assets/logo.png';
+import { BrandLogo } from '../components/BrandLogo';
 import { PluginPickerGrid } from '../components/PluginPickerGrid';
 import {
   buildBundleDownloadUrl,
@@ -96,14 +97,16 @@ const useStyles = makeStyles({
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: '16px 20px',
-    borderBottom: `1px solid ${tokens.colorNeutralStroke1}`,
-    backgroundColor: tokens.colorNeutralBackground1,
+    padding: '14px 20px',
+    borderBottom: '1px solid #e6ebf2',
+    backgroundColor: 'rgba(255, 255, 255, 0.88)',
+    backdropFilter: 'blur(10px)',
+    WebkitBackdropFilter: 'blur(10px)',
     position: 'sticky',
     top: 0,
     zIndex: 100,
     '@media (min-width: 768px)': {
-      padding: '18px 40px',
+      padding: '16px 40px',
     },
   },
   logoLink: {
@@ -335,6 +338,7 @@ export const PresetLanding: React.FC<PresetLandingProps> = ({ slug }) => {
   const [selectedPluginIds, setSelectedPluginIds] = useState<string[]>([]);
   const [downloading, setDownloading] = useState(false);
   const [downloaded, setDownloaded] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
   const [deepLinkTip, setDeepLinkTip] = useState(false);
   const [copiedCmd, setCopiedCmd] = useState(false);
   const [copiedShareLink, setCopiedShareLink] = useState(false);
@@ -599,6 +603,7 @@ export const PresetLanding: React.FC<PresetLandingProps> = ({ slug }) => {
     triggerBrowserDownload(url);
     setDownloading(false);
     setDownloaded(true);
+    setGuideOpen(true);
   };
 
   const singleSelectedSlug = useMemo(() => {
@@ -649,7 +654,7 @@ export const PresetLanding: React.FC<PresetLandingProps> = ({ slug }) => {
     <div className={styles.container}>
       <header className={styles.header}>
         <a href="/" className={styles.logoLink}>
-          <img src={logoImg} alt="Domour Copilot" style={{ height: 48, width: 'auto', objectFit: 'contain', display: 'block' }} />
+          <BrandLogo size={38} />
         </a>
         <Button icon={<Globe size={16} />} appearance="subtle" onClick={toggleLanguage}>
           {i18n.language === 'zh' ? 'English' : '中文'}
@@ -832,49 +837,58 @@ export const PresetLanding: React.FC<PresetLandingProps> = ({ slug }) => {
 
               <Divider />
 
-              <div className={styles.guideBox}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Laptop size={16} />
-                  <Body1>
-                    <strong>
-                      {downloaded ? t('preset_after_download_title') : t('preset_how_it_works_title')}
-                    </strong>
-                  </Body1>
-                </div>
+              <details
+                className={styles.guideBox}
+                open={guideOpen}
+                onToggle={(e) => setGuideOpen(e.currentTarget.open)}
+              >
+                <summary style={{ listStyle: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13.5px', fontWeight: 600, color: '#334155', userSelect: 'none' }}>
+                  {guideOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
+                  <Laptop size={15} />
+                  <span>
+                    {downloaded
+                      ? t('preset_after_download_title')
+                      : selectedPlatform.os === 'darwin'
+                        ? t('dl_guide_toggle_macos')
+                        : t('dl_guide_toggle')}
+                  </span>
+                </summary>
 
-                {selectedPlatform.os === 'darwin' ? (
-                  <>
+                <div style={{ marginTop: '10px' }}>
+                  {selectedPlatform.os === 'darwin' ? (
+                    <>
+                      <ol className={styles.stepList}>
+                        <li>{t('preset_step_macos_1')}</li>
+                        <li>{t('preset_step_macos_2', { title: displayTitle })}</li>
+                        <li>{t('preset_step_macos_3')}</li>
+                      </ol>
+                      <div className={styles.codeBlock}>
+                        <code className={styles.codeText}>{t('macos_permission_cmd')}</code>
+                        <Tooltip content={copiedCmd ? t('copied') : t('copy')} relationship="label">
+                          <Button
+                            size="small"
+                            appearance="subtle"
+                            icon={copiedCmd ? <Check size={14} /> : <Copy size={14} />}
+                            onClick={copyMacosCmd}
+                          />
+                        </Tooltip>
+                      </div>
+                    </>
+                  ) : selectedPlatform.os === 'linux' ? (
                     <ol className={styles.stepList}>
-                      <li>{t('preset_step_macos_1')}</li>
-                      <li>{t('preset_step_macos_2', { title: displayTitle })}</li>
-                      <li>{t('preset_step_macos_3')}</li>
+                      <li>{t('preset_step_linux_1')}</li>
+                      <li>{t('preset_step_linux_2')}</li>
+                      <li>{t('preset_step_archive_3', { title: displayTitle })}</li>
                     </ol>
-                    <div className={styles.codeBlock}>
-                      <code className={styles.codeText}>{t('macos_permission_cmd')}</code>
-                      <Tooltip content={copiedCmd ? t('copied') : t('copy')} relationship="label">
-                        <Button
-                          size="small"
-                          appearance="subtle"
-                          icon={copiedCmd ? <Check size={14} /> : <Copy size={14} />}
-                          onClick={copyMacosCmd}
-                        />
-                      </Tooltip>
-                    </div>
-                  </>
-                ) : selectedPlatform.os === 'linux' ? (
-                  <ol className={styles.stepList}>
-                    <li>{t('preset_step_linux_1')}</li>
-                    <li>{t('preset_step_linux_2')}</li>
-                    <li>{t('preset_step_archive_3', { title: displayTitle })}</li>
-                  </ol>
-                ) : (
-                  <ol className={styles.stepList}>
-                    <li>{t('preset_step_windows_1')}</li>
-                    <li>{t('preset_step_windows_2')}</li>
-                    <li>{t('preset_step_archive_3', { title: displayTitle })}</li>
-                  </ol>
-                )}
-              </div>
+                  ) : (
+                    <ol className={styles.stepList}>
+                      <li>{t('preset_step_windows_1')}</li>
+                      <li>{t('preset_step_windows_2')}</li>
+                      <li>{t('preset_step_archive_3', { title: displayTitle })}</li>
+                    </ol>
+                  )}
+                </div>
+              </details>
             </>
           )}
         </Card>

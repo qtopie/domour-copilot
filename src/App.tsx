@@ -24,6 +24,9 @@ import {
 import {
   Apple,
   Check,
+  ChevronDown,
+  ChevronRight,
+  ChevronUp,
   Copy,
   Download,
   ExternalLink,
@@ -32,11 +35,12 @@ import {
   Menu,
   Monitor,
   Share2,
+  SlidersHorizontal,
   Terminal,
   X,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import logoImg from './assets/logo.png';
+import { BrandLogo } from './components/BrandLogo';
 import { PresetLanding } from './pages/PresetLanding';
 import { PluginPickerGrid } from './components/PluginPickerGrid';
 import {
@@ -67,14 +71,16 @@ const useStyles = makeStyles({
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: '16px 20px',
-    borderBottom: `1px solid ${tokens.colorNeutralStroke1}`,
+    padding: '14px 20px',
+    borderBottom: '1px solid #e6ebf2',
     position: 'sticky',
     top: 0,
     zIndex: 100,
-    backgroundColor: tokens.colorNeutralBackground1,
+    backgroundColor: 'rgba(255, 255, 255, 0.88)',
+    backdropFilter: 'blur(10px)',
+    WebkitBackdropFilter: 'blur(10px)',
     '@media (min-width: 768px)': {
-      padding: '20px 40px',
+      padding: '16px 40px',
     },
   },
   logo: {
@@ -116,47 +122,65 @@ const useStyles = makeStyles({
   },
   hero: {
     textAlign: 'center',
-    marginBottom: '40px',
-    maxWidth: '800px',
+    marginBottom: '36px',
+    maxWidth: '900px',
+    width: '100%',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
     '@media (min-width: 768px)': {
-      marginBottom: '60px',
+      marginBottom: '52px',
     },
   },
   heroTitle: {
-    marginBottom: '16px',
-    fontSize: '32px',
-    lineHeight: '1.2',
-    background: 'linear-gradient(45deg, #005a9e, #0078d4)',
-    WebkitBackgroundClip: 'text',
-    WebkitFillColor: 'transparent',
+    marginBottom: '10px',
+    fontSize: '34px',
+    fontWeight: 700,
+    lineHeight: '1.15',
+    letterSpacing: '-0.03em',
+    color: '#162436',
     '@media (min-width: 768px)': {
       fontSize: '48px',
-      marginBottom: '20px',
+      marginBottom: '12px',
     },
   },
+  heroTitleAccent: {
+    backgroundImage: 'linear-gradient(135deg, #00b8d4 0%, #0078c8 100%)',
+    WebkitBackgroundClip: 'text',
+    backgroundClip: 'text',
+    WebkitTextFillColor: 'transparent',
+    color: 'transparent',
+  },
   heroSubtitle: {
-    marginBottom: '24px',
-    fontSize: '20px',
-    color: tokens.colorNeutralForeground2,
+    marginBottom: '12px',
+    fontSize: '19px',
+    fontWeight: 500,
+    lineHeight: '1.4',
+    color: '#334155',
     '@media (min-width: 768px)': {
-      fontSize: '24px',
-      marginBottom: '30px',
+      fontSize: '22px',
+      marginBottom: '14px',
     },
+  },
+  heroDesc: {
+    maxWidth: '580px',
+    lineHeight: '1.65',
+    color: '#64748b',
   },
   screenshotContainer: {
     width: '100%',
     maxWidth: '900px',
-    backgroundColor: tokens.colorNeutralBackground3,
-    ...shorthands.borderRadius(tokens.borderRadiusXLarge),
-    ...shorthands.margin('30px', '0'),
+    backgroundColor: '#f8fafc',
+    ...shorthands.borderRadius('14px'),
+    ...shorthands.margin('28px', '0', '0'),
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
-    boxShadow: tokens.shadow64,
-    border: `1px solid ${tokens.colorNeutralStroke1}`,
+    boxShadow: '0 20px 50px -18px rgba(22, 36, 54, 0.16), 0 0 0 1px rgba(22, 36, 54, 0.06)',
     '@media (min-width: 768px)': {
-      ...shorthands.margin('40px', '0'),
+      ...shorthands.margin('36px', '0', '0'),
+      ...shorthands.borderRadius('16px'),
     },
   },
   screenshot: {
@@ -167,18 +191,21 @@ const useStyles = makeStyles({
   installSection: {
     width: '100%',
     maxWidth: '860px',
-    marginTop: '20px',
+    marginTop: '4px',
     '@media (min-width: 768px)': {
-      marginTop: '40px',
+      marginTop: '12px',
     },
   },
   card: {
-    marginTop: '16px',
-    padding: '16px',
-    backgroundColor: tokens.colorNeutralBackground2,
+    marginTop: '14px',
+    padding: '18px',
+    backgroundColor: '#ffffff',
+    border: '1px solid #e6ebf2',
+    ...shorthands.borderRadius('12px'),
+    boxShadow: '0 6px 24px -10px rgba(22, 36, 54, 0.08)',
     '@media (min-width: 768px)': {
-      marginTop: '20px',
-      padding: '24px',
+      marginTop: '16px',
+      padding: '24px 28px',
     },
   },
   codeBlock: {
@@ -206,13 +233,13 @@ const useStyles = makeStyles({
     marginRight: '10px',
   },
   footer: {
-    padding: '30px 20px',
+    padding: '28px 20px',
     textAlign: 'center',
-    borderTop: `1px solid ${tokens.colorNeutralStroke1}`,
-    color: tokens.colorNeutralForeground4,
-    fontSize: '12px',
+    borderTop: '1px solid #e6ebf2',
+    color: '#64748b',
+    fontSize: '12.5px',
     '@media (min-width: 768px)': {
-      padding: '40px',
+      padding: '36px 40px',
     },
   },
   footerLinks: {
@@ -223,9 +250,10 @@ const useStyles = makeStyles({
     marginTop: '8px',
   },
   footerLink: {
-    color: tokens.colorBrandForeground1,
+    color: '#475569',
     textDecoration: 'none',
     ':hover': {
+      color: '#0080cc',
       textDecoration: 'underline',
     },
   },
@@ -333,7 +361,41 @@ const useStyles = makeStyles({
   },
   primaryButton: {
     width: '100%',
-    minHeight: '46px',
+    minHeight: '48px',
+    ...shorthands.borderRadius('8px'),
+    backgroundColor: '#0078c8',
+    transitionProperty: 'background-color, box-shadow',
+    transitionDuration: '140ms',
+    ':hover': {
+      backgroundColor: '#0068b0',
+    },
+  },
+  guideSummary: {
+    listStyleType: 'none',
+    cursor: 'pointer',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '6px',
+    fontSize: '13.5px',
+    fontWeight: 600,
+    color: '#334155',
+    userSelect: 'none',
+    ...shorthands.borderRadius('6px'),
+    padding: '4px 6px',
+    marginLeft: '-6px',
+    '::-webkit-details-marker': {
+      display: 'none',
+    },
+    ':hover': {
+      color: '#162436',
+    },
+    ':focus': {
+      outlineStyle: 'none',
+    },
+    ':focus-visible': {
+      outline: '2px solid #0078c8',
+      outlineOffset: '2px',
+    },
   },
   shareBar: {
     display: 'flex',
@@ -399,6 +461,9 @@ const HomeLanding: React.FC = () => {
   const [catalogLoading, setCatalogLoading] = useState(true);
   const [catalogError, setCatalogError] = useState(false);
   const [selectedPluginIds, setSelectedPluginIds] = useState<string[]>([]);
+  const [showPlatforms, setShowPlatforms] = useState(false);
+  const [showPluginPicker, setShowPluginPicker] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
   const [downloading, setDownloading] = useState(false);
   const [downloaded, setDownloaded] = useState(false);
   const [copiedShareLink, setCopiedShareLink] = useState(false);
@@ -510,6 +575,7 @@ const HomeLanding: React.FC = () => {
     triggerBrowserDownload(url);
     setDownloading(false);
     setDownloaded(true);
+    setGuideOpen(true);
   };
 
   const copyCommand = (command: string, isMacos = false) => {
@@ -537,7 +603,7 @@ const HomeLanding: React.FC = () => {
     <div className={styles.container}>
       <header className={styles.header}>
         <div className={styles.logo}>
-          <img src={logoImg} alt="Domour Copilot" style={{ height: 48, width: 'auto', objectFit: 'contain', display: 'block' }} />
+          <BrandLogo size={38} />
         </div>
         
         <div className={styles.desktopNav}>
@@ -574,7 +640,7 @@ const HomeLanding: React.FC = () => {
               />
             }
           >
-            <img src={logoImg} alt="Domour Copilot" style={{ height: 40, width: 'auto', objectFit: 'contain', display: 'block' }} />
+            <BrandLogo size={32} />
           </DrawerHeaderTitle>
         </DrawerHeader>
         <DrawerBody className={styles.drawerBody}>
@@ -591,14 +657,19 @@ const HomeLanding: React.FC = () => {
 
       <main className={styles.main}>
         <section className={styles.hero}>
-          <Title1 className={styles.heroTitle}>{t('title')}</Title1>
+          <Title1 className={styles.heroTitle}>
+            Domour <span className={styles.heroTitleAccent}>Copilot</span>
+          </Title1>
           <Title3 className={styles.heroSubtitle}>{t('subtitle')}</Title3>
-          <Body1>{t('description')}</Body1>
+          <Body1 className={styles.heroDesc}>{t('description')}</Body1>
 
           <div className={styles.screenshotContainer}>
-            <img 
-              src="/screenshot.png" 
-              alt="Domour Copilot Screenshot" 
+            <img
+              src="/screenshot.png"
+              alt="Domour Copilot Screenshot"
+              width={1228}
+              height={929}
+              fetchPriority="high"
               className={styles.screenshot}
               onError={(e) => {
                 const target = e.target as HTMLImageElement;
@@ -626,13 +697,26 @@ const HomeLanding: React.FC = () => {
           <Card className={styles.card}>
             {installTab === 'custom' ? (
               <div className={styles.customSection}>
-                <div>
-                  <div className={styles.stepHeader} style={{ marginBottom: '10px' }}>
-                    <Body1><strong>{t('dl_step_platform')}</strong></Body1>
+                <div className={styles.stepHeader}>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                    {renderOsIcon(selectedPlatform.os)}
+                    <Body1><strong>{t(selectedPlatform.labelKey)}</strong></Body1>
                     <Caption1 style={{ color: tokens.colorNeutralForeground3 }}>
-                      {t('preset_detected_os', { platform: t(selectedPlatform.labelKey) })}
+                      ({selectedPlatform.ext})
                     </Caption1>
                   </div>
+                  <Button
+                    size="small"
+                    appearance="subtle"
+                    icon={showPlatforms ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                    iconPosition="after"
+                    onClick={() => setShowPlatforms((prev) => !prev)}
+                  >
+                    {showPlatforms ? t('dl_hide_platforms') : t('dl_switch_platform')}
+                  </Button>
+                </div>
+
+                {showPlatforms && (
                   <div className={styles.platformGrid}>
                     {PLATFORMS.map((platform) => {
                       const active = platform.id === selectedPlatform.id;
@@ -655,24 +739,7 @@ const HomeLanding: React.FC = () => {
                       );
                     })}
                   </div>
-                </div>
-
-                <Divider />
-
-                <div>
-                  <Body1 style={{ display: 'block', marginBottom: '10px' }}>
-                    <strong>{t('dl_step_plugins')}</strong>
-                  </Body1>
-                  <PluginPickerGrid
-                    plugins={catalogPlugins}
-                    loading={catalogLoading}
-                    loadError={catalogError}
-                    selectedIds={selectedPluginIds}
-                    onTogglePlugin={handleTogglePlugin}
-                    onSelectAllUi={handleSelectAllUi}
-                    onClearAll={handleClearSelection}
-                  />
-                </div>
+                )}
 
                 <Button
                   appearance="primary"
@@ -692,70 +759,104 @@ const HomeLanding: React.FC = () => {
                         })}
                 </Button>
 
-                {selectedPluginIds.length > 0 && (
-                  <div className={styles.shareBar}>
-                    <div className={styles.shareActions}>
-                      <Button
-                        size="small"
-                        appearance="secondary"
-                        icon={copiedShareLink ? <Check size={14} /> : <Share2 size={14} />}
-                        onClick={handleCopyShareLink}
-                      >
-                        {copiedShareLink ? t('dl_copied_share_link') : t('dl_copy_share_link')}
-                      </Button>
-                      <a href={sharePageUrl} className={styles.shareOpenLink}>
-                        <span>{t('dl_open_share_page')}</span>
-                        <ExternalLink size={14} />
-                      </a>
-                    </div>
+                <div className={styles.shareBar}>
+                  <div className={styles.shareActions}>
+                    <Button
+                      size="small"
+                      appearance="subtle"
+                      icon={<SlidersHorizontal size={14} />}
+                      onClick={() => setShowPluginPicker((prev) => !prev)}
+                    >
+                      {showPluginPicker
+                        ? t('preset_customize_hide')
+                        : selectedPluginIds.length > 0
+                          ? `${t('dl_customize_plugins')} (${selectedPluginIds.length})`
+                          : t('dl_customize_plugins')}
+                    </Button>
+                    {selectedPluginIds.length > 0 && (
+                      <>
+                        <Button
+                          size="small"
+                          appearance="secondary"
+                          icon={copiedShareLink ? <Check size={14} /> : <Share2 size={14} />}
+                          onClick={handleCopyShareLink}
+                        >
+                          {copiedShareLink ? t('dl_copied_share_link') : t('dl_copy_share_link')}
+                        </Button>
+                        <a href={sharePageUrl} className={styles.shareOpenLink}>
+                          <span>{t('dl_open_share_page')}</span>
+                          <ExternalLink size={14} />
+                        </a>
+                      </>
+                    )}
                   </div>
+                </div>
+
+                {showPluginPicker && (
+                  <PluginPickerGrid
+                    plugins={catalogPlugins}
+                    loading={catalogLoading}
+                    loadError={catalogError}
+                    selectedIds={selectedPluginIds}
+                    onTogglePlugin={handleTogglePlugin}
+                    onSelectAllUi={handleSelectAllUi}
+                    onClearAll={handleClearSelection}
+                  />
                 )}
 
                 <Divider />
 
-                <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-                    <Laptop size={16} />
-                    <Body1>
-                      <strong>
-                        {downloaded ? t('preset_after_download_title') : t('preset_how_it_works_title')}
-                      </strong>
-                    </Body1>
-                  </div>
+                <details
+                  open={guideOpen}
+                  onToggle={(e) => setGuideOpen(e.currentTarget.open)}
+                >
+                  <summary className={styles.guideSummary}>
+                    {guideOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
+                    <Laptop size={15} />
+                    <span>
+                      {downloaded
+                        ? t('preset_after_download_title')
+                        : selectedPlatform.os === 'darwin'
+                          ? t('dl_guide_toggle_macos')
+                          : t('dl_guide_toggle')}
+                    </span>
+                  </summary>
 
-                  {selectedPlatform.os === 'darwin' ? (
-                    <>
+                  <div style={{ marginTop: '10px' }}>
+                    {selectedPlatform.os === 'darwin' ? (
+                      <>
+                        <ol className={styles.stepList}>
+                          <li>{t('preset_step_macos_1')}</li>
+                          <li>{t('preset_step_macos_2', { title: guideTitle })}</li>
+                          <li>{t('preset_step_macos_3')}</li>
+                        </ol>
+                        <div className={styles.codeBlock}>
+                          <code className={styles.codeText}>{t('macos_permission_cmd')}</code>
+                          <Tooltip content={copiedMacosCmd ? t('copied') : t('copy')} relationship="label">
+                            <Button
+                              size="small"
+                              appearance="subtle"
+                              icon={copiedMacosCmd ? <Check size={16} /> : <Copy size={16} />}
+                              onClick={() => copyCommand(t('macos_permission_cmd'), true)}
+                            />
+                          </Tooltip>
+                        </div>
+                      </>
+                    ) : selectedPlatform.os === 'linux' ? (
                       <ol className={styles.stepList}>
-                        <li>{t('preset_step_macos_1')}</li>
-                        <li>{t('preset_step_macos_2', { title: guideTitle })}</li>
-                        <li>{t('preset_step_macos_3')}</li>
+                        <li>{t('preset_step_linux_1')}</li>
+                        <li>{t('preset_step_linux_2')}</li>
+                        <li>{t('preset_step_archive_3', { title: guideTitle })}</li>
                       </ol>
-                      <div className={styles.codeBlock}>
-                        <code className={styles.codeText}>{t('macos_permission_cmd')}</code>
-                        <Tooltip content={copiedMacosCmd ? t('copied') : t('copy')} relationship="label">
-                          <Button
-                            size="small"
-                            appearance="subtle"
-                            icon={copiedMacosCmd ? <Check size={16} /> : <Copy size={16} />}
-                            onClick={() => copyCommand(t('macos_permission_cmd'), true)}
-                          />
-                        </Tooltip>
-                      </div>
-                    </>
-                  ) : selectedPlatform.os === 'linux' ? (
-                    <ol className={styles.stepList}>
-                      <li>{t('preset_step_linux_1')}</li>
-                      <li>{t('preset_step_linux_2')}</li>
-                      <li>{t('preset_step_archive_3', { title: guideTitle })}</li>
-                    </ol>
-                  ) : (
-                    <ol className={styles.stepList}>
-                      <li>{t('preset_step_windows_1')}</li>
-                      <li>{t('preset_step_windows_2')}</li>
-                      <li>{t('preset_step_archive_3', { title: guideTitle })}</li>
-                    </ol>
-                  )}
-                </div>
+                    ) : (
+                      <ol className={styles.stepList}>
+                        <li>{t('preset_step_windows_1')}</li>
+                        <li>{t('preset_step_windows_2')}</li>
+                        <li>{t('preset_step_archive_3', { title: guideTitle })}</li>
+                      </ol>
+                    )}
+                  </div>
+                </details>
               </div>
             ) : (
               <div className={styles.tabContent}>
