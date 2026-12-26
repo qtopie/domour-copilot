@@ -62,16 +62,18 @@ const useStyles = makeStyles({
   container: {
     display: 'flex',
     flexDirection: 'column',
-    minHeight: '100vh',
+    minHeight: '100dvh',
     backgroundColor: tokens.colorNeutralBackground1,
     color: tokens.colorNeutralForeground1,
     fontFamily: tokens.fontFamilyBase,
+    overflowX: 'clip',
   },
   header: {
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: '14px 20px',
+    padding: '12px 16px',
+    paddingTop: 'max(12px, env(safe-area-inset-top))',
     borderBottom: '1px solid #e6ebf2',
     position: 'sticky',
     top: 0,
@@ -111,7 +113,7 @@ const useStyles = makeStyles({
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',
-    padding: '40px 16px',
+    padding: '28px 14px 36px',
     maxWidth: '1200px',
     margin: '0 auto',
     width: '100%',
@@ -122,7 +124,7 @@ const useStyles = makeStyles({
   },
   hero: {
     textAlign: 'center',
-    marginBottom: '36px',
+    marginBottom: '28px',
     maxWidth: '900px',
     width: '100%',
     display: 'flex',
@@ -133,14 +135,13 @@ const useStyles = makeStyles({
     },
   },
   heroTitle: {
-    marginBottom: '10px',
-    fontSize: '34px',
+    marginBottom: '8px',
+    fontSize: 'clamp(28px, 7.5vw, 48px)',
     fontWeight: 700,
     lineHeight: '1.15',
     letterSpacing: '-0.03em',
     color: '#162436',
     '@media (min-width: 768px)': {
-      fontSize: '48px',
       marginBottom: '12px',
     },
   },
@@ -152,32 +153,37 @@ const useStyles = makeStyles({
     color: 'transparent',
   },
   heroSubtitle: {
-    marginBottom: '12px',
-    fontSize: '19px',
+    marginBottom: '10px',
+    fontSize: 'clamp(16px, 4.5vw, 22px)',
     fontWeight: 500,
     lineHeight: '1.4',
     color: '#334155',
     '@media (min-width: 768px)': {
-      fontSize: '22px',
       marginBottom: '14px',
     },
   },
   heroDesc: {
     maxWidth: '580px',
+    fontSize: '14px',
     lineHeight: '1.65',
     color: '#64748b',
+    padding: '0 4px',
+    '@media (min-width: 768px)': {
+      fontSize: '15px',
+      padding: '0',
+    },
   },
   screenshotContainer: {
     width: '100%',
     maxWidth: '900px',
     backgroundColor: '#f8fafc',
-    ...shorthands.borderRadius('14px'),
-    ...shorthands.margin('28px', '0', '0'),
+    ...shorthands.borderRadius('12px'),
+    ...shorthands.margin('22px', '0', '0'),
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
-    boxShadow: '0 20px 50px -18px rgba(22, 36, 54, 0.16), 0 0 0 1px rgba(22, 36, 54, 0.06)',
+    boxShadow: '0 16px 40px -16px rgba(22, 36, 54, 0.16), 0 0 0 1px rgba(22, 36, 54, 0.06)',
     '@media (min-width: 768px)': {
       ...shorthands.margin('36px', '0', '0'),
       ...shorthands.borderRadius('16px'),
@@ -197,43 +203,62 @@ const useStyles = makeStyles({
     },
   },
   card: {
-    marginTop: '14px',
-    padding: '18px',
+    marginTop: '12px',
+    padding: '16px',
     backgroundColor: '#ffffff',
     border: '1px solid #e6ebf2',
     ...shorthands.borderRadius('12px'),
     boxShadow: '0 6px 24px -10px rgba(22, 36, 54, 0.08)',
+    boxSizing: 'border-box',
+    width: '100%',
     '@media (min-width: 768px)': {
       marginTop: '16px',
       padding: '24px 28px',
     },
   },
+  tabListScroll: {
+    maxWidth: '100%',
+    overflowX: 'auto',
+    flexWrap: 'nowrap',
+    scrollbarWidth: 'none',
+    '::-webkit-scrollbar': {
+      display: 'none',
+    },
+  },
   codeBlock: {
     backgroundColor: tokens.colorNeutralBackgroundAlpha,
-    padding: '12px',
+    padding: '10px 10px 10px 12px',
     ...shorthands.borderRadius(tokens.borderRadiusMedium),
     fontFamily: tokens.fontFamilyMonospace,
     fontSize: '12px',
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
+    gap: '8px',
     marginTop: '12px',
     border: `1px solid ${tokens.colorNeutralStroke2}`,
-    overflowX: 'auto',
+    maxWidth: '100%',
+    boxSizing: 'border-box',
     '@media (min-width: 768px)': {
-      padding: '16px',
-      fontSize: '14px',
+      padding: '14px 16px',
+      fontSize: '13.5px',
       marginTop: '15px',
     },
   },
   codeText: {
+    flex: 1,
+    minWidth: 0,
     whiteSpace: 'nowrap',
-    ...shorthands.overflow('hidden'),
-    textOverflow: 'ellipsis',
-    marginRight: '10px',
+    overflowX: 'auto',
+    WebkitOverflowScrolling: 'touch',
+    paddingBottom: '2px',
+  },
+  copyBtn: {
+    flexShrink: 0,
   },
   footer: {
-    padding: '28px 20px',
+    padding: '24px 16px',
+    paddingBottom: 'max(24px, env(safe-area-inset-bottom))',
     textAlign: 'center',
     borderTop: '1px solid #e6ebf2',
     color: '#64748b',
@@ -330,14 +355,19 @@ const useStyles = makeStyles({
   },
   platformGrid: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))',
-    gap: '10px',
+    gridTemplateColumns: '1fr',
+    gap: '8px',
+    '@media (min-width: 600px)': {
+      gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+      gap: '10px',
+    },
   },
   platformPill: {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: '8px',
+    minHeight: '44px',
     padding: '10px 12px',
     backgroundColor: tokens.colorNeutralBackground1,
     color: tokens.colorNeutralForeground1,
@@ -362,6 +392,11 @@ const useStyles = makeStyles({
   primaryButton: {
     width: '100%',
     minHeight: '48px',
+    height: 'auto',
+    padding: '11px 16px',
+    whiteSpace: 'normal',
+    textAlign: 'center',
+    lineHeight: '1.35',
     ...shorthands.borderRadius('8px'),
     backgroundColor: '#0078c8',
     transitionProperty: 'background-color, box-shadow',
@@ -376,6 +411,7 @@ const useStyles = makeStyles({
     display: 'flex',
     alignItems: 'center',
     gap: '6px',
+    minHeight: '38px',
     fontSize: '13.5px',
     fontWeight: 600,
     color: '#334155',
@@ -603,7 +639,7 @@ const HomeLanding: React.FC = () => {
     <div className={styles.container}>
       <header className={styles.header}>
         <div className={styles.logo}>
-          <BrandLogo size={38} />
+          <BrandLogo size={34} />
         </div>
         
         <div className={styles.desktopNav}>
@@ -689,7 +725,7 @@ const HomeLanding: React.FC = () => {
             )}
           </div>
 
-          <TabList selectedValue={installTab} onTabSelect={handleInstallTabChange} style={{ flexWrap: 'wrap' }}>
+          <TabList selectedValue={installTab} onTabSelect={handleInstallTabChange} className={styles.tabListScroll}>
             <Tab value="custom" icon={<Download size={16} />}>{t('dl_tab_custom')}</Tab>
             <Tab value="terminal" icon={<Terminal size={16} />}>{t('terminal')}</Tab>
           </TabList>
@@ -836,6 +872,7 @@ const HomeLanding: React.FC = () => {
                             <Button
                               size="small"
                               appearance="subtle"
+                              className={styles.copyBtn}
                               icon={copiedMacosCmd ? <Check size={16} /> : <Copy size={16} />}
                               onClick={() => copyCommand(t('macos_permission_cmd'), true)}
                             />
@@ -876,6 +913,7 @@ const HomeLanding: React.FC = () => {
                   <code className={styles.codeText}>{osTab === 'windows' ? winCommand : unixCommand}</code>
                   <Tooltip content={copied ? t('copied') : t('copy')} relationship="label">
                     <Button
+                      className={styles.copyBtn}
                       icon={copied ? <Check size={16} /> : <Copy size={16} />}
                       appearance="subtle"
                       onClick={() => copyCommand(osTab === 'windows' ? winCommand : unixCommand)}

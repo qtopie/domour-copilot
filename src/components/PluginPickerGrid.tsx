@@ -43,9 +43,13 @@ const useStyles = makeStyles({
   },
   grid: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))',
-    gap: '12px',
+    gridTemplateColumns: '1fr',
+    gap: '10px',
     width: '100%',
+    '@media (min-width: 560px)': {
+      gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
+      gap: '12px',
+    },
   },
   card: {
     position: 'relative',
@@ -90,9 +94,9 @@ const useStyles = makeStyles({
   },
   checkbox: {
     accentColor: tokens.colorBrandBackground,
-    inlineSize: '18px',
-    blockSize: '18px',
-    marginTop: '2px',
+    inlineSize: '20px',
+    blockSize: '20px',
+    marginTop: '1px',
     flexShrink: 0,
     cursor: 'pointer',
   },
