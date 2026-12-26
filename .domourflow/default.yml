@@ -59,7 +59,7 @@ tasks:
         npm run build
 
   deploy:
-    desc: "通过 Duo S 代理将 dist/ 同步至 cloudcone:/var/www/html/domour.space/"
+    desc: "将 dist/ 同步至 cloudcone:/var/www/html/domour.space/（优先走 Duo S 代理，不可达时自动回退直连）"
     deps:
       - build
     host: build-runner
@@ -67,8 +67,19 @@ tasks:
       - |
         set -euo pipefail
         cd "{{.WORK_DIR}}"
+        PROXY_HOST="$(echo "{{.SOCKS_PROXY}}" | cut -d: -f1)"
+        PROXY_PORT="$(echo "{{.SOCKS_PROXY}}" | cut -d: -f2)"
+        if nc -z -w 3 "${PROXY_HOST}" "${PROXY_PORT}" 2>/dev/null; then
+          echo "Using SOCKS5 proxy {{.SOCKS_PROXY}} for rsync..."
+          SSH_CMD='ssh -o ConnectTimeout=15 -o StrictHostKeyChecking=no -o ProxyCommand="nc -X 5 -x {{.SOCKS_PROXY}} %h %p"'
+          CURL_PROXY=(--proxy "http://${PROXY_HOST}:8118")
+        else
+          echo "Proxy {{.SOCKS_PROXY}} unreachable, falling back to direct SSH..."
+          SSH_CMD='ssh -o ConnectTimeout=15 -o StrictHostKeyChecking=no'
+          CURL_PROXY=()
+        fi
         rsync -avz --delete \
-          -e 'ssh -o ConnectTimeout=15 -o StrictHostKeyChecking=no -o ProxyCommand="nc -X 5 -x {{.SOCKS_PROXY}} %h %p"' \
+          -e "${SSH_CMD}" \
           --exclude='.DS_Store' \
           --exclude='apt' \
           --exclude='exampilot' \
@@ -77,4 +88,4 @@ tasks:
           --exclude='downloads' \
           --exclude='install.sh' \
           dist/ "{{.PROD_HOST}}:{{.PROD_DIR}}"
-        curl --proxy "http://192.168.50.6:8118" --max-time 15 -fsSL -o /dev/null https://domour.space/
+        curl "${CURL_PROXY[@]}" --max-time 15 -fsSL -o /dev/null https://domour.space/
