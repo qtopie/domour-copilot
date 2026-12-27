@@ -83,6 +83,11 @@ const resources = {
       dl_open_share_page: '打开分享页',
       preset_custom_bundle_summary: '已为您打包好 {{count}} 个精选插件，解压启动后自动安装并直接进入使用。',
       preset_custom_title_more: '{{names}} 等 {{count}} 个插件',
+      auth_sign_in: '登录',
+      auth_sign_in_domour_id: '使用 Domour ID 登录',
+      auth_my_account: 'Domour ID 账号中心',
+      auth_nexus: 'Cosmos-Nexus 节点中心',
+      auth_sign_out: '退出登录',
     }
   },
   en: {
@@ -165,6 +170,11 @@ const resources = {
       dl_open_share_page: 'Open Share Page',
       preset_custom_bundle_summary: 'Pre-configured with {{count}} selected plugin(s). Unpack and launch to auto-install and start immediately.',
       preset_custom_title_more: '{{names}} + {{count}} plugins',
+      auth_sign_in: 'Sign In',
+      auth_sign_in_domour_id: 'Sign in with Domour ID',
+      auth_my_account: 'Domour ID Account',
+      auth_nexus: 'Cosmos-Nexus Console',
+      auth_sign_out: 'Sign Out',
     }
   }
 };

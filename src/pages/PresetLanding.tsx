@@ -34,6 +34,8 @@ import {
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { BrandLogo } from '../components/BrandLogo';
+import { DomourAccountMenu } from '../components/DomourAccountMenu';
+import { useDomourSession } from '../hooks/useDomourSession';
 import { PluginPickerGrid } from '../components/PluginPickerGrid';
 import {
   buildBundleDownloadUrl,
@@ -334,6 +336,7 @@ function renderOsIcon(os: OsFamily) {
 export const PresetLanding: React.FC<PresetLandingProps> = ({ slug }) => {
   const styles = useStyles();
   const { t, i18n } = useTranslation();
+  const session = useDomourSession();
 
   const [fetchResult, setFetchResult] = useState<{
     slug: string;
@@ -666,9 +669,12 @@ export const PresetLanding: React.FC<PresetLandingProps> = ({ slug }) => {
         <a href="/" className={styles.logoLink}>
           <BrandLogo size={38} />
         </a>
-        <Button icon={<Globe size={16} />} appearance="subtle" onClick={toggleLanguage}>
-          {i18n.language === 'zh' ? 'English' : '中文'}
-        </Button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <Button icon={<Globe size={16} />} appearance="subtle" onClick={toggleLanguage}>
+            {i18n.language === 'zh' ? 'English' : '中文'}
+          </Button>
+          <DomourAccountMenu session={session} variant="header" />
+        </div>
       </header>
 
       <main className={styles.main}>

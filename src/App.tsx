@@ -41,6 +41,8 @@ import {
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { BrandLogo } from './components/BrandLogo';
+import { DomourAccountMenu } from './components/DomourAccountMenu';
+import { useDomourSession } from './hooks/useDomourSession';
 import { PresetLanding } from './pages/PresetLanding';
 import { PluginPickerGrid } from './components/PluginPickerGrid';
 import {
@@ -490,6 +492,7 @@ const HomeLanding: React.FC = () => {
   const [copied, setCopied] = useState(false);
   const [copiedMacosCmd, setCopiedMacosCmd] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const session = useDomourSession();
 
   const [selectedPlatform, setSelectedPlatform] = useState<PlatformInfo>(PLATFORMS[2]);
   const [catalogPlugins, setCatalogPlugins] = useState<CatalogPluginItem[]>([]);
@@ -650,6 +653,7 @@ const HomeLanding: React.FC = () => {
           >
             {i18n.language === 'zh' ? 'English' : '中文'}
           </Button>
+          <DomourAccountMenu session={session} variant="header" />
         </div>
 
         <Button 
@@ -688,6 +692,12 @@ const HomeLanding: React.FC = () => {
           >
             {i18n.language === 'zh' ? 'Switch to English' : '切换为中文'}
           </Button>
+          <Divider style={{ margin: '8px 0' }} />
+          <DomourAccountMenu
+            session={session}
+            variant="drawer"
+            onNavigate={() => setIsDrawerOpen(false)}
+          />
         </DrawerBody>
       </Drawer>
 
