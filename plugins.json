@@ -143,6 +143,26 @@
       }
     },
     {
+      "id": "rw.qtopie.cosmos.vproxy",
+      "name": "VProxy Network Proxy",
+      "version": "1.2.6",
+      "source": "vendor",
+      "manifest_url": "https://cdn.jsdelivr.net/gh/qtopie/domour-copilot@registry/vendor/plugins/rw.qtopie.cosmos.vproxy/manifest.json",
+      "type": "headless",
+      "category": "network",
+      "description": "Transparent and SOCKS5/HTTP network proxy sidecar with smart routing and bypass rules.",
+      "locales": {
+        "en": {
+          "name": "VProxy Network Proxy",
+          "description": "Transparent and SOCKS5/HTTP network proxy sidecar with smart routing and bypass rules."
+        },
+        "zh-CN": {
+          "name": "VProxy 网络代理",
+          "description": "支持智能分流与绕过规则的透明代理及 SOCKS5/HTTP 网络代理 Sidecar 插件。"
+        }
+      }
+    },
+    {
       "id": "rw.qtopie.image-processor",
       "name": "Image Processor",
       "version": "1.0.1",

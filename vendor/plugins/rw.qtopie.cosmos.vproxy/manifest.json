@@ -1,0 +1,62 @@
+{
+  "id": "rw.qtopie.cosmos.vproxy",
+  "name": "VProxy Network Proxy",
+  "version": "1.2.6",
+  "type": "headless",
+  "category": "network",
+  "description": "Transparent and SOCKS5/HTTP network proxy sidecar with smart routing and bypass rules.",
+  "capabilities": [
+    "lifecycle"
+  ],
+  "target_hosts": [
+    "cosmos-assistant",
+    "cosmos-star"
+  ],
+  "downloads": {
+    "darwin/arm64": {
+      "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.vproxy/1.2.6/vproxy-network-proxy_1.2.6_darwin-arm64.tar.gz",
+      "sha256": "4b23b115974a9b0878af950ecd37d2c9ff9e443f709b3d72f3478ebb01e53fd3",
+      "mirrors": [
+        "https://domour.space/plugins/packages/rw.qtopie.cosmos.vproxy/1.2.6/vproxy-network-proxy_1.2.6_darwin-arm64.tar.gz"
+      ]
+    },
+    "linux/amd64": {
+      "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.vproxy/1.2.6/vproxy-network-proxy_1.2.6_linux-amd64.tar.gz",
+      "sha256": "2452871cb119e8a119c1e516103a64c4b97a9af3f06d48cf26e838cc126a279f",
+      "mirrors": [
+        "https://domour.space/plugins/packages/rw.qtopie.cosmos.vproxy/1.2.6/vproxy-network-proxy_1.2.6_linux-amd64.tar.gz"
+      ]
+    },
+    "linux/arm64": {
+      "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.vproxy/1.2.6/vproxy-network-proxy_1.2.6_linux-arm64.tar.gz",
+      "sha256": "0c072c1360556d30bc19510ff22e7ef50acf0c89f7b3b9de1ef7a40d5d4e1b21",
+      "mirrors": [
+        "https://domour.space/plugins/packages/rw.qtopie.cosmos.vproxy/1.2.6/vproxy-network-proxy_1.2.6_linux-arm64.tar.gz"
+      ]
+    },
+    "linux/riscv64": {
+      "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.vproxy/1.2.6/vproxy-network-proxy_1.2.6_linux-riscv64.tar.gz",
+      "sha256": "81be939077ca14460b7815e0fd8ce564a521e4ca75a4ecf9e3494cf82af07c69",
+      "mirrors": [
+        "https://domour.space/plugins/packages/rw.qtopie.cosmos.vproxy/1.2.6/vproxy-network-proxy_1.2.6_linux-riscv64.tar.gz"
+      ]
+    },
+    "windows/amd64": {
+      "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.vproxy/1.2.6/vproxy-network-proxy_1.2.6_windows-amd64.zip",
+      "sha256": "93b9f15ec8b671ba96c7a00110a56f52347cd6b16058a53a1b283bfa8633c84b",
+      "mirrors": [
+        "https://domour.space/plugins/packages/rw.qtopie.cosmos.vproxy/1.2.6/vproxy-network-proxy_1.2.6_windows-amd64.zip"
+      ]
+    }
+  },
+  "locales": {
+    "en": {
+      "name": "VProxy Network Proxy",
+      "description": "Transparent and SOCKS5/HTTP network proxy sidecar with smart routing and bypass rules."
+    },
+    "zh-CN": {
+      "name": "VProxy 网络代理",
+      "description": "支持智能分流与绕过规则的透明代理及 SOCKS5/HTTP 网络代理 Sidecar 插件。"
+    }
+  }
+}
