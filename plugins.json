@@ -85,10 +85,10 @@
     {
       "id": "rw.qtopie.cosmos.maker3d",
       "name": "Domour 3DMaker",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source": "vendor",
       "manifest_url": "https://cdn.jsdelivr.net/gh/qtopie/domour-copilot@registry/vendor/plugins/rw.qtopie.cosmos.maker3d/manifest.json",
-      "type": "headless",
+      "type": "ui",
       "category": "creative",
       "description": "Domour 3DMaker: Multi-format STL/3MF/SCAD preview, AI modeling, slicing and printer control.",
       "locales": {

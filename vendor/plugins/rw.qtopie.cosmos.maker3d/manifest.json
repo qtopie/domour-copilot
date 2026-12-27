@@ -1,8 +1,8 @@
 {
   "id": "rw.qtopie.cosmos.maker3d",
   "name": "Domour 3DMaker",
-  "version": "0.1.0",
-  "type": "headless",
+  "version": "0.1.1",
+  "type": "ui",
   "category": "creative",
   "description": "Domour 3DMaker: Multi-format STL/3MF/SCAD preview, AI modeling, slicing and printer control.",
   "capabilities": [
@@ -53,38 +53,38 @@
   ],
   "downloads": {
     "darwin/arm64": {
-      "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.maker3d/0.1.0/domour-3dmaker_0.1.0_darwin-arm64.tar.gz",
-      "sha256": "3bd6e7f1bfdbcd84998f764bc4daa53b55cb618f0a767e89177ca53dc120dea4",
+      "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.maker3d/0.1.1/domour-3dmaker_0.1.1_darwin-arm64.tar.gz",
+      "sha256": "bbc80f586b17011bb02a0316f236ddca669b55251517f854e2a07641e7f9faa8",
       "mirrors": [
-        "https://domour.space/plugins/packages/rw.qtopie.cosmos.maker3d/0.1.0/domour-3dmaker_0.1.0_darwin-arm64.tar.gz"
+        "https://domour.space/plugins/packages/rw.qtopie.cosmos.maker3d/0.1.1/domour-3dmaker_0.1.1_darwin-arm64.tar.gz"
       ]
     },
     "linux/amd64": {
-      "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.maker3d/0.1.0/domour-3dmaker_0.1.0_linux-amd64.tar.gz",
-      "sha256": "8693edf16f673caeade9b812af6db8cdd2614acdcb6a6978865b07f880d9931f",
+      "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.maker3d/0.1.1/domour-3dmaker_0.1.1_linux-amd64.tar.gz",
+      "sha256": "29dcba621460de822e5a98f5326cb6539d74fe1163f2edbe7565c7c189adefb2",
       "mirrors": [
-        "https://domour.space/plugins/packages/rw.qtopie.cosmos.maker3d/0.1.0/domour-3dmaker_0.1.0_linux-amd64.tar.gz"
+        "https://domour.space/plugins/packages/rw.qtopie.cosmos.maker3d/0.1.1/domour-3dmaker_0.1.1_linux-amd64.tar.gz"
       ]
     },
     "linux/arm64": {
-      "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.maker3d/0.1.0/domour-3dmaker_0.1.0_linux-arm64.tar.gz",
-      "sha256": "40380a5f669ec044ee6e2e295b012285bb2188c765e61f6537037e4f1d3f44b8",
+      "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.maker3d/0.1.1/domour-3dmaker_0.1.1_linux-arm64.tar.gz",
+      "sha256": "95aaea5cb06cbd4c61950c7e2d571873b564cb11e8de5ab1c6262d7d1e45cc3f",
       "mirrors": [
-        "https://domour.space/plugins/packages/rw.qtopie.cosmos.maker3d/0.1.0/domour-3dmaker_0.1.0_linux-arm64.tar.gz"
+        "https://domour.space/plugins/packages/rw.qtopie.cosmos.maker3d/0.1.1/domour-3dmaker_0.1.1_linux-arm64.tar.gz"
       ]
     },
     "linux/riscv64": {
-      "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.maker3d/0.1.0/domour-3dmaker_0.1.0_linux-riscv64.tar.gz",
-      "sha256": "922aa7989dee68c2df43628c8127ee62a89cf96e27d99c5922a38dd0a60606d2",
+      "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.maker3d/0.1.1/domour-3dmaker_0.1.1_linux-riscv64.tar.gz",
+      "sha256": "74846ca17f3f32490fc8e0ad97dda0ea128451dc586bd1d410fc565992b67c95",
       "mirrors": [
-        "https://domour.space/plugins/packages/rw.qtopie.cosmos.maker3d/0.1.0/domour-3dmaker_0.1.0_linux-riscv64.tar.gz"
+        "https://domour.space/plugins/packages/rw.qtopie.cosmos.maker3d/0.1.1/domour-3dmaker_0.1.1_linux-riscv64.tar.gz"
       ]
     },
     "windows/amd64": {
-      "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.maker3d/0.1.0/domour-3dmaker_0.1.0_windows-amd64.zip",
-      "sha256": "76d80a5010d9a7a27dbddd1f99009f69c2d0d4738c692cd2349e99eb3c20bf8f",
+      "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.maker3d/0.1.1/domour-3dmaker_0.1.1_windows-amd64.zip",
+      "sha256": "8e987f99f1e3bf5d0e003a01e00cbb44231fcbd03c9d072306ad3f29e6eb7f4e",
       "mirrors": [
-        "https://domour.space/plugins/packages/rw.qtopie.cosmos.maker3d/0.1.0/domour-3dmaker_0.1.0_windows-amd64.zip"
+        "https://domour.space/plugins/packages/rw.qtopie.cosmos.maker3d/0.1.1/domour-3dmaker_0.1.1_windows-amd64.zip"
       ]
     }
   },
