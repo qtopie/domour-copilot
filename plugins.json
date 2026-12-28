@@ -83,6 +83,26 @@
       }
     },
     {
+      "id": "rw.qtopie.cosmos.laicai",
+      "name": "LaiCai",
+      "version": "1.1.0",
+      "source": "vendor",
+      "manifest_url": "https://cdn.jsdelivr.net/gh/qtopie/domour-copilot@registry/vendor/plugins/rw.qtopie.cosmos.laicai/manifest.json",
+      "type": "ui",
+      "category": "finance",
+      "description": "Unified personal wealth, multi-broker portfolio (Futu & Schwab), live stock monitor, gold/FX analysis, and ledger extension.",
+      "locales": {
+        "en": {
+          "name": "LaiCai",
+          "description": "Unified personal wealth, multi-broker portfolio (Futu & Schwab), live stock monitor, gold/FX analysis, and ledger extension."
+        },
+        "zh-CN": {
+          "name": "来财 LaiCai",
+          "description": "智能财富管理、多券商持仓聚合（富途/嘉信）、实时盯盘、黄金汇率与复盘研报插件。"
+        }
+      }
+    },
+    {
       "id": "rw.qtopie.cosmos.maker3d",
       "name": "Domour 3DMaker",
       "version": "0.1.1",

@@ -1,0 +1,90 @@
+{
+  "id": "rw.qtopie.cosmos.laicai",
+  "name": "LaiCai",
+  "version": "1.1.0",
+  "type": "ui",
+  "category": "finance",
+  "description": "Unified personal wealth, multi-broker portfolio (Futu & Schwab), live stock monitor, gold/FX analysis, and ledger extension.",
+  "capabilities": [
+    "tool.portfolio",
+    "tool.ledger",
+    "tool.market",
+    "ui",
+    "agent"
+  ],
+  "target_hosts": [
+    "cosmos-assistant",
+    "cosmos-star"
+  ],
+  "widgets": [
+    {
+      "id": "compact",
+      "name": "来财资产速览",
+      "description": "总净资产、当日实时盈亏与自选盯盘速览。",
+      "size": "compact",
+      "target_slots": [
+        "inline",
+        "sidebar"
+      ],
+      "entrypoint": "index.html?view=widget&widget_id=compact"
+    },
+    {
+      "id": "card",
+      "name": "来财资产看板",
+      "description": "多券商资产汇总、持仓盈亏与盯盘卡片。",
+      "size": "card",
+      "target_slots": [
+        "card",
+        "panel"
+      ],
+      "entrypoint": "index.html?view=widget&widget_id=card"
+    }
+  ],
+  "downloads": {
+    "darwin/arm64": {
+      "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.laicai/1.1.0/laicai_1.1.0_darwin-arm64.tar.gz",
+      "sha256": "15a1b7cbac538dd5f09a1b9f86db07e58997286e926dd7286b93ca5a2f2888eb",
+      "mirrors": [
+        "https://domour.space/plugins/packages/rw.qtopie.cosmos.laicai/1.1.0/laicai_1.1.0_darwin-arm64.tar.gz"
+      ]
+    },
+    "linux/amd64": {
+      "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.laicai/1.1.0/laicai_1.1.0_linux-amd64.tar.gz",
+      "sha256": "1de4c09944d3c6af99cc059df8732f14b8393e89fecd164cfd332c9bf1b9d000",
+      "mirrors": [
+        "https://domour.space/plugins/packages/rw.qtopie.cosmos.laicai/1.1.0/laicai_1.1.0_linux-amd64.tar.gz"
+      ]
+    },
+    "linux/arm64": {
+      "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.laicai/1.1.0/laicai_1.1.0_linux-arm64.tar.gz",
+      "sha256": "715bedfdf19e2f9eaf3a7df5ccfe96fbce1116bb4ae2633812fbbfbeaa6b7f91",
+      "mirrors": [
+        "https://domour.space/plugins/packages/rw.qtopie.cosmos.laicai/1.1.0/laicai_1.1.0_linux-arm64.tar.gz"
+      ]
+    },
+    "linux/riscv64": {
+      "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.laicai/1.1.0/laicai_1.1.0_linux-riscv64.tar.gz",
+      "sha256": "df46e7b1781f8ba4c87c83f49b25556bcdb3120a3acf37f29d213e6ff3a759f5",
+      "mirrors": [
+        "https://domour.space/plugins/packages/rw.qtopie.cosmos.laicai/1.1.0/laicai_1.1.0_linux-riscv64.tar.gz"
+      ]
+    },
+    "windows/amd64": {
+      "url": "https://domour.space/plugins/packages/rw.qtopie.cosmos.laicai/1.1.0/laicai_1.1.0_windows-amd64.zip",
+      "sha256": "12b8cb3d6905321668a607e2cfab7feed68126645e8d3b1c7a0146cc78109795",
+      "mirrors": [
+        "https://domour.space/plugins/packages/rw.qtopie.cosmos.laicai/1.1.0/laicai_1.1.0_windows-amd64.zip"
+      ]
+    }
+  },
+  "locales": {
+    "en": {
+      "name": "LaiCai",
+      "description": "Unified personal wealth, multi-broker portfolio (Futu & Schwab), live stock monitor, gold/FX analysis, and ledger extension."
+    },
+    "zh-CN": {
+      "name": "来财 LaiCai",
+      "description": "智能财富管理、多券商持仓聚合（富途/嘉信）、实时盯盘、黄金汇率与复盘研报插件。"
+    }
+  }
+}
