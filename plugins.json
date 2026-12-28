@@ -85,7 +85,7 @@
     {
       "id": "rw.qtopie.cosmos.laicai",
       "name": "LaiCai",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "source": "vendor",
       "manifest_url": "https://cdn.jsdelivr.net/gh/qtopie/domour-copilot@registry/vendor/plugins/rw.qtopie.cosmos.laicai/manifest.json",
       "type": "ui",
